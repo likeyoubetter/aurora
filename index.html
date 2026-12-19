@@ -42,6 +42,10 @@
 #edgrip:active i{background:#000}
 .edbox .tb #indb.on,.edbox .tb #indb.on:hover{background:#000!important;color:#fff}
 .edbox .tb #indb.on svg.i{stroke:#fff}
+/* PC: 카드가 길어 스크롤해도 저장 바는 위에 고정 */
+@media(min-width:861px){
+  .view>.bar{position:sticky;top:12px;z-index:30;flex:none;box-shadow:0 2px 10px rgba(0,0,0,.14)}
+}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
 <style>
