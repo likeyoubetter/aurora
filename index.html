@@ -34,6 +34,12 @@
   body>.bar.dock>button{height:34px;border:0;border-radius:6px;background:transparent;color:#000;padding:0 14px;font:inherit;font-weight:500;cursor:pointer}
   body>.bar.dock>#png{background:#000;color:#fff;padding:0 18px}
 }
+
+/* 글 입력칸: 처음 높이는 고정, 길어져도 안에서 스크롤, 손잡이로 직접 조절 가능 */
+.edbox #ed,#ed{height:clamp(260px,40vh,380px);min-height:120px!important;max-height:none!important;overflow-y:auto!important;resize:none!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#edgrip{height:20px;display:flex;align-items:center;justify-content:center;cursor:ns-resize;touch-action:none;-webkit-user-select:none;user-select:none;background:#fafafa;border-top:1px solid #e6e6e6}
+#edgrip i{display:block;width:40px;height:4px;border-radius:2px;background:#c4c4c8}
+#edgrip:active i{background:#000}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
 <style>
@@ -628,7 +634,7 @@ details.sec>summary::after{margin-left:auto;border-color:#000}
       <div class="tbr"><span class="cap">형광</span><div class="bar"><button class="g hc sw" data-t="h1" title="형광 1"><i class="dot" data-pk="h1"></i></button><button class="g hc sw" data-t="h2" title="형광 2"><i class="dot" data-pk="h2"></i></button><button class="g hc sw" data-t="h3" title="형광 3"><i class="dot" data-pk="h3"></i></button></div></div>
       <div class="tbr"><span class="cap">강조</span><div class="bar"><span class="gp" data-g="h"><button type="button" class="g chip" data-ap="h" aria-label="형광" title="형광"><i class="lt">H</i></button><button type="button" class="g nsw" data-s="h1"><i class="dot"></i></button><button type="button" class="g nsw" data-s="h2"><i class="dot"></i></button><button type="button" class="g nsw" data-s="h3"><i class="dot"></i></button></span><span class="gp" data-g="c"><button type="button" class="g chip" data-ap="c" aria-label="글자색" title="글자색"><i class="lt">A</i></button><button type="button" class="g nsw" data-s="c1"><i class="dot"></i></button><button type="button" class="g nsw" data-s="c2"><i class="dot"></i></button><button type="button" class="g nsw" data-s="c3"><i class="dot"></i></button></span><span class="gp" data-g="u"><button type="button" class="g chip" data-ap="u" aria-label="강조선" title="강조선"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="ub" d="M5 5v14"/><path d="M10 8h9M10 12h9M10 16h6"/></svg></button><button type="button" class="g nsw" data-s="u1"><i class="dot"></i></button><button type="button" class="g nsw" data-s="u2"><i class="dot"></i></button><button type="button" class="g nsw" data-s="u3"><i class="dot"></i></button></span><button type="button" class="g ic more" id="tbm" aria-label="색" aria-expanded="false"><svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><i class="vs"></i><button class="g ln sw" data-u="1" title="강조선 A"><i class="dot" data-pk="u1"></i></button><button class="g ln sw" data-u="2" title="강조선 B"><i class="dot" data-pk="u2"></i></button><button class="g ln sw" data-u="3" title="강조선 C"><i class="dot" data-pk="u3"></i></button><button class="g ic" data-t="b" aria-label="블러" title="블러"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c2.2-4 5.5-6.5 9-6.5s6.8 2.5 9 6.5c-2.2 4-5.5 6.5-9 6.5S5.2 16 3 12z"/><circle cx="12" cy="12" r="2.8"/><path d="M4 4l16 16"/></svg></button><button class="g ic" id="qtb" aria-label="따옴표" title="“ ”"><svg class="i f" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18v-6c0-3.4 1.8-5.4 4.8-5.8v2.3C8.3 8.8 7.5 9.7 7.4 11H10.6V18zM13.4 18v-6c0-3.4 1.8-5.4 4.8-5.8v2.3c-1.5.3-2.3 1.2-2.4 2.5H19V18z"/></svg></button><button class="g ic" id="cmt" aria-label="주석" title="주석"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14v10H11l-4 3.5v-3.5H5z"/><path d="M8.5 9h7M8.5 12h4.5"/></svg></button></div></div>
     </section>
-    <div class="src-wrap"><div id="ed" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="false" data-ph="여기에 글을 붙여넣으세요."></div><textarea id="src" tabindex="-1" aria-hidden="true"></textarea></div><div class="edft"><button class="g" id="hrb">구분선</button><button class="g" id="dtb">날짜</button><button class="g" id="wsb">공백 정리</button><button class="g dg" id="clr">비우기</button></div></div>
+    <div class="src-wrap"><div id="ed" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="false" data-ph="여기에 글을 붙여넣으세요."></div><textarea id="src" tabindex="-1" aria-hidden="true"></textarea><div id="edgrip" role="separator" aria-label="입력칸 높이 조절"><i></i></div></div><div class="edft"><button class="g" id="hrb">구분선</button><button class="g" id="dtb">날짜</button><button class="g" id="wsb">공백 정리</button><button class="g dg" id="clr">비우기</button></div></div>
 
     
     
@@ -1701,6 +1707,16 @@ gpSync();
   }
   if(mq.addEventListener)mq.addEventListener('change',place);else mq.addListener(place);
   place();
+})();
+</script>
+<script>
+(function(){
+  var g=document.getElementById('edgrip'),e=document.getElementById('ed');
+  if(!g||!e)return;
+  var y0=0,h0=0,on=false;
+  g.addEventListener('pointerdown',function(ev){on=true;y0=ev.clientY;h0=e.offsetHeight;try{g.setPointerCapture(ev.pointerId);}catch(x){}ev.preventDefault();});
+  g.addEventListener('pointermove',function(ev){if(!on)return;e.style.height=Math.max(120,Math.min(window.innerHeight*0.8,h0+ev.clientY-y0))+'px';});
+  ['pointerup','pointercancel'].forEach(function(n){g.addEventListener(n,function(){on=false;});});
 })();
 </script>
 </body>
