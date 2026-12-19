@@ -689,7 +689,6 @@ details.sec>summary::after{margin-left:auto;border-color:#000}
       <button id="png">저장</button>
       <button id="pvb" class="g">미리보기</button>
       <button id="psb" class="g">프리셋</button>
-      <select id="px" aria-label="해상도"><option value="1">1x</option><option value="2" selected>2x</option><option value="3">3x</option></select>
     </div>
   </div>
 </div>
@@ -741,7 +740,7 @@ const V = {};
 let bgImg = null;
 const HB = { cw:[200,2000], tsz:[8,200], ssz:[8,150], csz:[6,80], bgz:[100,500], bgx:[0,100], bgy:[0,100], bgb:[0,100], bgoo:[0,100], size:[6,200], ls:[-0.5,2], sx:[0.3,3], lh:[0.5,5], gap:[0,200], padx:[0,300], pady:[0,300], tgap:[0,200], shs:[0,30], cgap:[0,200], rad:[0,200] };
 const E = k => $(C.some(c => c[0] === k) ? 'n_' + k : k);
-const IDS = C.map(c => c[0]).concat(['ff','fg','cbg','al','va','iar','ratio','bgoc','ind','px','hl','hl2','hl3','tc1','tc2','tc3','ttl','sub','hd3','crc','crm','cal','tal','crcc','crmc','cols','fw','tw','sw','wb','ua','ub','uc','sq','qc','sp','pc','sn','nc','shd','shc']);
+const IDS = C.map(c => c[0]).concat(['ff','fg','cbg','al','va','iar','ratio','bgoc','ind','hl','hl2','hl3','tc1','tc2','tc3','ttl','sub','hd3','crc','crm','cal','tal','crcc','crmc','cols','fw','tw','sw','wb','ua','ub','uc','sq','qc','sp','pc','sn','nc','shd','shc']);
 const imgs = [];
 const layers = [], bimgs = [];
 let notes = [];
@@ -1208,7 +1207,7 @@ async function fontCSS(root) {
 }
 async function exportImg(fmt) {
   if (sel >= 0 || bsel >= 0) { sel = -1; bsel = -1; render(); }
-  const o = { pixelRatio: +$('px').value, cacheBust: true, backgroundColor: $('cbg').value };
+  const o = { pixelRatio: 2, cacheBust: true, backgroundColor: $('cbg').value };
   try { o.fontEmbedCSS = await fontCSS(card); } catch (e) { o.skipFonts = true; }
   try {
     await htmlToImage.toPng(card, o); // first call warms up fonts and images for Safari
