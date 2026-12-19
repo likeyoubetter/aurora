@@ -1184,7 +1184,7 @@ function render() {
   }
   card.innerHTML = bgHtml + top
     + tp.map(([b, k]) => bf(b, k, `margin-bottom:${b.gap}px;`)).join('') + mid
-    + bt.map(([b, k]) => bf(b, k, `margin-top:${b.gap}px;`)).join('') + fns + cr;
+    + bt.map(([b, k]) => bf(b, k, `margin-top:${b.gap}px;`)).join('') + cr + fns;
   card.insertAdjacentHTML('beforeend', layers.map((L, k) => {
     if (!sOn || !imgs[L.i]) return '';
     const u = stkBake(L), P = stkPad(L);
