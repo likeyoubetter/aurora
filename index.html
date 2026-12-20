@@ -783,6 +783,9 @@ details.sec>summary::after{margin-left:auto;border-color:#000}
 .pm-g{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
 .pm-g button,.pm-g label{height:34px;border:0;border-radius:6px;background:var(--fill);color:#000;font:inherit;font-weight:500;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;box-sizing:border-box;white-space:nowrap;transition:background .12s,color .12s}
 .pm-g button:hover,.pm-g label:hover{background:#000;color:#fff}
+.rs{border:0;background:transparent;color:#a1a1aa;font:inherit;font-size:13px;line-height:1;padding:0 3px;margin-left:3px;cursor:pointer;opacity:.3;vertical-align:baseline}
+.rs.mod{opacity:1;color:#000}
+.rs:hover{opacity:1}
 #ovw{width:100%;max-width:540px;box-sizing:border-box;margin:-4px 0 0;padding:8px 12px;border-radius:8px;background:#fff4e6;color:#c2410c;font-size:12px;line-height:1.5;text-align:center}
 #rst{display:block;margin:12px auto 0;border:0;background:transparent;color:#a1a1aa;font:inherit;font-size:11px;padding:2px 6px;text-decoration:underline}
 #rst:hover{color:#000}
@@ -1251,10 +1254,10 @@ function render0() {
   if ($('hd3').value) top += `<p class="t h3" style="text-align:${ta}">${inl($('hd3').value)}</p>`;
   const cc = $('crc').value, cm = $('crm').value, cal = $('cal').value;
   const cdef = '#1c1b22', k1 = $('crcc').value.toLowerCase() === cdef ? '' : $('crcc').value, k2 = $('crmc').value.toLowerCase() === cdef ? '' : $('crmc').value;
-  const crs = (x, c, d = 'd7') => `<span${c ? ` style="color:${c}"` : ` class="${d}"`}>${inl(x)}</span>`;
+  const crs = (x, c, d = 'd7', w = '') => `<span${c ? '' : ' class="' + d + '"'}${c || w ? ' style="' + (c ? 'color:' + c + ';' : '') + (w ? 'font-weight:' + w : '') + '"' : ''}>${inl(x)}</span>`;
   const cr = !(cc || cm) ? '' : cal === 'between'
-    ? `<p class="t cr" style="font-size:${V.csz}px;display:flex;justify-content:space-between;gap:12px">${crs(cc, k1)}${crs(cm, k2, 'd4')}</p>`
-    : `<p class="t cr" style="font-size:${V.csz}px;text-align:${cal}">${[cc && crs(cc, k1), cm && crs(cm, k2, 'd4')].filter(Boolean).join('<span class="d4"> · </span>')}</p>`;
+    ? `<p class="t cr" style="font-size:${V.csz}px;display:flex;justify-content:space-between;gap:12px">${crs(cc, k1, 'd7', 600)}${crs(cm, k2, 'd4')}</p>`
+    : `<p class="t cr" style="font-size:${V.csz}px;text-align:${cal}">${[cc && crs(cc, k1, 'd7', 600), cm && crs(cm, k2, 'd4')].filter(Boolean).join('<span class="d4"> · </span>')}</p>`;
   const fns = notes.length ? `<div class="fns">${notes.map((x, i) => `<p class="t"><span>${i + 1}</span><span>${x}</span></p>`).join('')}</div>` : '';
   const bf = (b, k, mg) => `<div class="bimg${k === bsel ? ' on' : ''}" data-b="${k}" style="height:${b.h}px;border-radius:${b.rad}px;${mg}"><img src="${imgs[b.i]}" alt="" draggable="false" style="object-position:${b.ox}% ${b.oy}%;transform:scale(${b.z / 100});transform-origin:${b.ox}% ${b.oy}%"></div>`;
   const bOn = $('bon').checked, sOn = $('son').checked;
@@ -1328,6 +1331,7 @@ function autoShrink() {
     if ($('cols').value === '2' && bd) { card.classList.add('fx2'); layoutFns(); }   // 2단(소설형): 왼쪽 단부터 채우고 넘치면 오른쪽 단으로
   }
   overflowWarn();
+  refreshRs();
 }
 const stkCache = new Map(), stkImg = new Map();
 const stkPad = L => (L.bw || 0) + (L.sh ? 12 : 0);
@@ -1592,6 +1596,32 @@ $('ldel').onclick = () => { if (sel < 0) return; layers.splice(sel, 1); sel = -1
     $('cw').value = w; $('n_cw').value = w;
   });
 })();
+/* 항목마다 ↺ 기본값 복원 버튼 (값이 바뀐 항목은 진하게 보여요) */
+var RS = [];
+(() => {
+  const defOf = e => e.type === 'checkbox' ? e.defaultChecked : e.tagName === 'SELECT' ? String(((e.querySelector('option[selected]') || e.options[0]) || {}).value || '') : String(e.defaultValue || '');
+  const baseId = id => id.startsWith('n_') ? id.slice(2) : id;
+  const ids = new Set(IDS), rows = new Set();
+  const ok = e => ids.has(baseId(e.id)) && e.type !== 'file';
+  document.querySelectorAll('.app input[id], .app select[id]').forEach(e => { if (ok(e)) { const r = e.closest('.row, .chk'); if (r) rows.add(r); } });
+  rows.forEach(r => {
+    const ctl = [...r.querySelectorAll('input[id], select[id]')].filter(ok);
+    if (!ctl.length) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'rs'; b.textContent = '↺'; b.title = '기본값으로'; b.setAttribute('aria-label', '기본값으로 되돌리기');
+    const host = r.classList.contains('row') && r.firstElementChild && r.firstElementChild.tagName === 'SPAN' ? r.firstElementChild : r;
+    host.appendChild(b);
+    RS.push({ b, ctl, defOf });
+    b.onclick = ev => {
+      ev.preventDefault(); ev.stopPropagation();
+      ctl.forEach(e => { if (e.type === 'checkbox') e.checked = defOf(e); else e.value = defOf(e); });
+      ctl[0].dispatchEvent(new Event(ctl[0].tagName === 'SELECT' ? 'change' : 'input', { bubbles: true }));
+      refreshRs();
+    };
+  });
+})();
+function refreshRs() {
+  RS.forEach(({ b, ctl, defOf }) => b.classList.toggle('mod', ctl.some(e => e.type === 'checkbox' ? e.checked !== defOf(e) : String(e.value).toLowerCase() !== String(defOf(e)).toLowerCase())));
+}
 document.querySelector('.app').addEventListener('input', render);
 document.querySelector('.app').addEventListener('change', render);
 window.addEventListener('resize', fit);
