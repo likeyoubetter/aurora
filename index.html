@@ -787,6 +787,37 @@ details.sec>summary::after{margin-left:auto;border-color:#000}
 .pm-g button:hover,.pm-g label:hover{background:#000;color:#fff}
 #rst{display:block;margin:12px auto 0;border:0;background:transparent;color:#a1a1aa;font:inherit;font-size:11px;padding:2px 6px;text-decoration:underline}
 #rst:hover{color:#000}
+
+/* ▼ 서식 툴바 두 줄 · 입력창 높이 고정 · 모바일 미리보기 낮추기 */
+.edbox .grp.tb{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:4px 2px;padding:6px 8px}
+.edbox .grp.tb::after{content:"";flex:0 0 100%;height:0;order:20}
+.edbox .tb .vs{display:none}
+/* 윗줄: 서식 · 눈 따옴표 주석 들여쓰기 · 되돌리기 */
+.edbox .tb [data-w="**"]{order:1}.edbox .tb [data-w="*"]{order:2}.edbox .tb [data-w="__"]{order:3}.edbox .tb [data-w="~~"]{order:4}
+.edbox .tb .clfb{order:5}
+.edbox .tb [data-t="b"]{order:6;margin-left:8px}.edbox .tb #qtb{order:7}.edbox .tb #cmt{order:8}.edbox .tb #indb{order:9}
+.edbox .grp.tb #undo{order:10;margin-left:auto}.edbox .grp.tb #redo{order:11;margin-left:0}
+/* 아랫줄: 형광 · 글자색 · 강조선 + 색 팝업 */
+.edbox .tb .gp[data-g="h"]{order:21;margin-left:0}.edbox .tb .gp[data-g="c"]{order:22;margin-left:8px}.edbox .tb .gp[data-g="u"]{order:23;margin-left:8px}
+.edbox .tb #tbm{order:24;margin-left:8px}
+/* 버튼 크기 줄이기 */
+.edbox .grp.tb button.g.ic,.edbox .grp.tb button.g.ic.clfb,.edbox .grp.tb #undo,.edbox .grp.tb #redo{width:28px;min-width:28px;height:28px;padding:0;font-size:13px}
+.edbox .grp.tb button.chip,.edbox .grp.tb button.more{width:28px;min-width:28px;height:28px;padding:0;margin-top:0}
+.edbox .grp.tb button.more{margin-left:8px}
+.edbox .grp.tb button.nsw{width:20px;min-width:20px;height:28px;padding:0}
+.edbox .grp.tb button.nsw .dot{width:14px;height:14px}
+.edbox .grp.tb svg.i{width:16px;height:16px}
+@media(min-width:861px){
+  .edbox .grp.tb button.g.ic,.edbox .grp.tb #undo,.edbox .grp.tb #redo,.edbox .grp.tb button.chip,.edbox .grp.tb button.more{width:30px;min-width:30px;height:30px}
+  .edbox .grp.tb button.nsw{width:22px;min-width:22px;height:30px}
+}
+/* 모바일: 입력창을 낮추고(안에서만 스크롤), 미리보기도 낮춰서 키보드가 떠도 한 화면에 들어오게 */
+@media(max-width:860px){
+  .edbox #ed{height:clamp(130px,22vh,200px)}
+  .view{height:22vh}
+  .view.full{height:auto}
+  html{scroll-padding-top:24vh;scroll-padding-bottom:100px}
+}
 </style>
 <div id="ps" hidden><div class="pm">
   <div class="pm-h"><h1>프리셋</h1><button id="psx" type="button" aria-label="닫기">✕</button></div>
