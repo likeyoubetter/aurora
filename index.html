@@ -28,8 +28,17 @@
 /* 이미지·스티커 넣기/빼기 버튼 */
 .imgbtns{display:flex;gap:8px;margin:8px 0}
 .imgbtns>*{flex:1;justify-content:center;text-align:center}
-.imgbtns .dg{color:#b4443c;border-color:#efd5d2}
-.imgbtns .dg:hover{background:#fdf1f0;border-color:#e5b9b4}
+.addbar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.addbar .rm{margin-left:auto}
+.add{flex:1 1 100%;height:34px!important;padding:0 12px!important;border:1px solid #d4d4d8!important;border-radius:8px!important;background:#fff!important;color:var(--ink)!important;display:flex!important;align-items:center;justify-content:center;gap:6px;font-size:12.5px!important;font-weight:500;cursor:pointer;box-sizing:border-box;box-shadow:none!important;white-space:nowrap}
+.add:hover{background:#f4f4f5!important;border-color:#a1a1aa!important;color:var(--ink)!important;opacity:1}
+.add:active{transform:scale(.98)}
+.sec button.g,.rm{height:28px!important;padding:0 10px!important;border:1px solid #d4d4d8!important;border-radius:6px!important;background:#fff!important;color:var(--ink)!important;display:inline-flex!important;align-items:center;justify-content:center;gap:5px;font-size:12px!important;font-weight:500;white-space:nowrap;box-shadow:none!important}
+.sec button.g:hover,.rm:hover{background:#f4f4f5!important;border-color:#a1a1aa!important;color:var(--ink)!important;opacity:1}
+.sec button.g.on{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important}
+.add svg{width:15px;height:15px;flex:none}
+.rm svg{width:14px;height:14px;flex:none}
+.rm[hidden],.add[hidden],.sec button.g[hidden]{display:none!important}
 .panel button:disabled{opacity:.4;pointer-events:none}
 .ths.off{opacity:.4}
 [hidden]{display:none!important}
@@ -52,6 +61,22 @@
 @media(min-width:861px){
   .view>.bar{position:sticky;top:12px;z-index:30;flex:none;box-shadow:0 2px 10px rgba(0,0,0,.14)}
 }
+
+/* 색 고르는 줄: 색 선택은 오른쪽 끝, 복원 버튼은 그 왼쪽 */
+.cw{display:inline-flex;align-items:center;gap:8px;margin-left:auto;justify-self:end}
+.cw .rs{margin:0;padding:0 2px}
+.row.s>input[type=color]{justify-self:end}
+
+/* 비율 탭: 윗줄 4개(글 길이에 맞춤·1:1·4:5·3:4) / 아랫줄 3개(9:16·16:9·3:1 헤더) */
+#ratio + .sgc{display:grid;grid-template-columns:repeat(9,1fr)}
+#ratio + .sgc button{grid-column:span 2;padding:0 4px}
+#ratio + .sgc button:nth-child(1),#ratio + .sgc button:nth-child(n+5){grid-column:span 3}
+
+#shw{width:100%;max-width:540px;box-sizing:border-box;margin:-4px 0 0;padding:8px 12px;border-radius:8px;background:#f4f4f5;color:#52525b;font-size:12px;line-height:1.5;text-align:center}
+#shw[hidden]{display:none}
+
+/* 글자가 자동으로 줄 때 사진도 같이 줄어요 */
+.card figure{width:calc(100% * var(--imgk, 1));margin-left:auto;margin-right:auto}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
 <style>
@@ -283,7 +308,6 @@ input[type=checkbox]:checked::after{transform:translateX(14px)}
 .sheet .bar button,.sheet .bar .btn{height:40px;border-radius:11px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center}
 #pvx{border-radius:999px;padding:8px 16px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 /* 이미지 · 접이식 제목 */
-.sec.info .row.s{grid-template-columns:52px 1fr}
 .sec.info .two .row.s{grid-template-columns:44px 1fr}
 .drop{display:grid;justify-items:center;gap:2px;padding:18px 12px;border:1.5px dashed #c4c4c9;border-radius:12px;background:#fff;cursor:pointer;text-align:center;transition:border-color .15s,background .15s;margin:6px 0 4px}
 .drop:hover{border-color:var(--ink);background:#fafafa}
@@ -334,6 +358,16 @@ input[type=checkbox]:checked::after{transform:translateX(14px)}
 [hidden]{display:none!important}
 .bgl{position:absolute;z-index:-1;background-size:cover;background-repeat:no-repeat}
 .bgo{position:absolute;inset:0;z-index:-1}
+.bgc{position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none;z-index:-1}
+.bgc.tp{z-index:4;background:none!important}
+.bgc>.bgi{position:absolute;left:0;top:0;width:100%;height:100%}
+.sgc{display:flex;flex-wrap:wrap;gap:2px;padding:2px;background:var(--fill);border-radius:8px;min-width:0;flex:1 1 auto}
+.sgc button{flex:1 1 auto;height:28px;border:0;border-radius:6px;background:transparent!important;color:#71717a!important;font-weight:500;font-size:12.5px;padding:0 10px;cursor:pointer;opacity:1;white-space:nowrap}
+.sgc button.on{background:#fff!important;color:var(--ink)!important;box-shadow:0 0 0 .5px var(--line)}
+#bgseg{margin:4px 0 10px;display:flex;gap:2px;padding:2px;background:var(--fill);border:0;border-radius:8px}
+#bgseg button{flex:1;height:28px;border:0;border-radius:6px;background:transparent!important;color:#71717a!important;font-weight:500;font-size:13px;padding:0;cursor:pointer;opacity:1}
+#bgseg button.on{background:#fff!important;color:var(--ink)!important;box-shadow:0 0 0 .5px var(--line)}
+#bgcode{height:auto!important;min-height:150px;padding:8px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical;white-space:pre;overflow:auto;border-radius:8px}
 
 /* ===== 잉크 흑백 (최종 덮어쓰기) — 면 없는 섹션 + 색 막대 제목 + 글 칸에 붙은 툴바 ===== */
 :root{--g1:#6b6b6b;--g2:#9a9a9a;--fill:#f2f2f2}
@@ -631,6 +665,31 @@ details.sec>summary::after{margin-left:auto;border-color:#000}
 #flctl .stkbar button.on{background:#000;color:#fff}
 #flctl input:disabled{opacity:.4}
 </style>
+<style id="bgcss">
+#bgcodebox .bgh{display:flex;align-items:center;justify-content:space-between;margin:2px 0 10px}
+#bgcodebox .bgt{font-size:13px;font-weight:700;color:var(--ink)}
+#bgcodebox .bgh button{height:30px;padding:0 14px;border-radius:999px;font-size:12.5px}
+#bgcodebox .bgex{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+#bgcodebox .bgex span{font-size:11.5px;font-weight:600;color:var(--mut);margin-right:2px}
+#bgcodebox .bgex button{height:30px;padding:0 14px;border-radius:999px;font-size:12.5px}
+#bgcode{white-space:pre-wrap!important;overflow-wrap:anywhere;overflow-x:hidden!important;min-height:230px!important;padding:14px!important;border-radius:14px!important;line-height:1.7!important;font-size:12.5px!important;background:#fff!important;border:1px solid var(--line)!important}
+#bgcodebox .bgstat{margin:10px 2px 8px;font-size:12px;font-weight:700;color:var(--ink)}
+#bgcodebox .bgtips{margin:0 2px;font-size:12px;line-height:1.6;color:#52525b}
+#bgcodebox .bgtips p{margin:0 0 5px;padding-left:12px;position:relative}
+#bgcodebox .bgtips p::before{content:'';position:absolute;left:1px;top:.62em;width:4px;height:4px;border-radius:50%;background:#a1a1aa}
+#bgcodebox .bgtips b{color:var(--ink);font-weight:700}
+#bgimgbox .add{margin:2px 0 8px}
+#bgimgbox .rm{display:flex!important;width:fit-content;margin:0 0 6px auto}
+#bgimgbox .rm[hidden]{display:none!important}
+#bgimgbox .bgoh{font-size:11.5px;font-weight:600;color:var(--mut);margin:14px 0 6px}
+#bgcodebox .bgex .bgclr{margin-left:auto}
+.cwx{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.row.s>.cwx{justify-self:end}
+.chk .cwx{margin-left:auto}
+.hx{width:76px;height:28px;border:0;border-radius:6px;padding:0 8px;background:var(--fill);color:var(--ink);font:12px ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;box-sizing:border-box}
+@media(pointer:coarse){.hx{height:34px;font-size:16px;width:92px}}
+.hx:focus{outline:none;background:#fff;box-shadow:0 0 0 1.5px #000}
+</style>
 </head>
 <body>
 <div class="app">
@@ -641,7 +700,7 @@ details.sec>summary::after{margin-left:auto;border-color:#000}
     <details class="sec" open><summary>크레딧</summary><div class="secb">
       <div class="row s"><span>캐릭터</span><div style="display:flex;gap:6px;min-width:0"><input type="text" class="tx" id="crc" style="flex:1;min-width:0"><input type="color" id="crcc" value="#1c1b22"></div></div>
       <div class="row s"><span>제작자</span><div style="display:flex;gap:6px;min-width:0"><input type="text" class="tx" id="crm" style="flex:1;min-width:0"><input type="color" id="crmc" value="#1c1b22"></div></div>
-      <div class="row s" style="grid-template-columns:max-content 1fr"><span>크레딧 정렬</span><select id="cal"><option value="right">오른쪽</option><option value="between">양 끝 (캐릭터·제작자)</option><option value="left">왼쪽</option><option value="center">가운데</option></select></div>
+      <div class="row s"><span>크레딧 정렬</span><select id="cal"><option value="left" selected>왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option><option value="between">양 끝</option></select></div>
       <div id="ctlC"></div>
     </div></details>
 
@@ -675,6 +734,7 @@ details.sec>summary::after{margin-left:auto;border-color:#000}
 
     <div id="ctlB"></div>
     <div class="row s"><span>본문 굵기</span><select id="fw"><option value="200">얇게</option><option value="300">약간 얇게</option><option value="400" selected>보통</option><option value="500">약간 굵게</option><option value="700">굵게</option></select></div>
+    <div class="row s"><span>글자색</span><input type="color" id="fg" value="#1c1b22"></div>
     <div class="row s"><span>줄바꿈</span><select id="wb"><option value="keep-all">단어 단위</option><option value="break-all" selected>글자 단위</option></select></div>
 
     <div class="row s"><span>가로 정렬</span><select id="al"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option><option value="justify">양쪽</option></select></div>
@@ -691,21 +751,20 @@ details.sec>summary::after{margin-left:auto;border-color:#000}
       <div class="row s"><span>말풍선색</span><input type="color" id="mpb" value="#ffffff"></div>
       <div class="row s"><span>글자색</span><input type="color" id="mpt" value="#1c1b22"></div>
       <div class="chk"><label><input type="checkbox" id="mps" checked> 프로필 사진 표시</label></div>
-      <div class="bar"><label class="btn g">프로필 사진 선택<input id="mpfile" type="file" accept="image/*" hidden></label><button type="button" class="g" id="mpd" hidden>사진 제거</button></div>
+      <div class="bar addbar"><label class="btn g add"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>프로필 사진 선택<input id="mpfile" type="file" accept="image/*" hidden></label><button type="button" class="g rm" id="mpd" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>빼기</button></div>
     </div></details>
-    <details class="sec" open><summary>색상 · 효과</summary><div class="secb">
+    <details class="sec"><summary>색상 · 효과</summary><div class="secb">
     <div class="chk"><label><input type="checkbox" id="sq"> 따옴표 자동 색</label><input type="color" id="qc" value="#8a5a2b" style="width:40px"></div>
     <div class="chk"><label><input type="checkbox" id="sp"> 괄호 자동 색</label><input type="color" id="pc" value="#6b7280" style="width:40px"></div>
     <div class="chk"><label><input type="checkbox" id="sn" checked> 주석 밑줄·번호 색</label><input type="color" id="nc" value="#2f9e94" style="width:40px"></div>
     <div class="chk"><label><input type="checkbox" id="shd"> 글자 그림자</label><input type="color" id="shc" value="#888888" style="width:40px"></div>
-    <div class="row s"><span>글자색</span><input type="color" id="fg" value="#1c1b22"></div>
     <div hidden><input type="color" id="tc1" value="#b4443c"><input type="color" id="tc2" value="#2f5d8a"><input type="color" id="tc3" value="#5a7d4f"><input type="color" id="hl" value="#fff3a3"><input type="color" id="hl2" value="#ffd6e0"><input type="color" id="hl3" value="#cfe8ff"><input type="color" id="ua" value="#61b1b3"><input type="color" id="ub" value="#f3b55e"><input type="color" id="uc" value="#c98ba8"></div>
     <div id="ctlE"></div>
   </div></details>
-    <details class="sec" open><summary>이미지</summary><div class="secb">
+    <details class="sec"><summary>이미지</summary><div class="secb">
     <div class="subcap">본문 이미지</div>
     <div class="chk"><label><input type="checkbox" id="bon" checked><b>본문 이미지 사용</b></label></div>
-    <div class="bar imgbtns"><label class="btn g">＋ 이미지 넣기<input id="file" type="file" accept="image/*" multiple hidden></label></div>
+    <div class="bar imgbtns"><label class="btn g add"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg>이미지 넣기<input id="file" type="file" accept="image/*" multiple hidden></label></div>
     <div id="bthumbs" class="ths"></div>
     <div id="bictl" hidden>
       <div class="finame" id="biname"></div>
@@ -717,7 +776,7 @@ details.sec>summary::after{margin-left:auto;border-color:#000}
   
     <div class="subcap">스티커</div>
     <div class="chk"><label><input type="checkbox" id="son" checked><b>스티커 사용</b></label></div>
-    <div class="bar imgbtns"><label class="btn g">＋ 스티커 넣기<input id="sfile" type="file" accept="image/*" multiple hidden></label></div>
+    <div class="bar imgbtns"><label class="btn g add"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v9l-6 6H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M20 14h-5a1 1 0 0 0-1 1v5"/></svg>스티커 넣기<input id="sfile" type="file" accept="image/*" multiple hidden></label></div>
     <div id="sthumbs" class="ths"></div>
     <div id="flctl" hidden>
       <div class="row"><span>그림 크기</span><input type="range" id="lw" min="30" max="1400" step="2"><input type="number" id="nlw" step="1"></div>
@@ -728,7 +787,7 @@ details.sec>summary::after{margin-left:auto;border-color:#000}
       <div class="row"><span>테두리 두께</span><input type="range" id="lbw" min="0" max="24" step="1"><span class="vv" id="vbw">4px</span></div>
       <div class="row bcr"><span>테두리 색상</span><div class="bcw"><input type="color" id="lbc" value="#ffffff"><input type="text" id="lbh" class="tx" maxlength="7" value="#FFFFFF" spellcheck="false"></div></div>
       <div class="chk"><label><input type="checkbox" id="lsh"> 그림자</label></div>
-      <div class="bar stkbar"><button class="g" id="llock">잠금</button><button class="g" id="lfront">맨 앞으로</button><button class="g" id="lback">맨 뒤로</button><button class="g" id="ldup">복제</button><button class="g" id="ldel">삭제</button></div>
+      <div class="bar stkbar"><button class="g" id="llock">잠금</button><button class="g" id="lfront">맨 앞으로</button><button class="g" id="lback">맨 뒤로</button><button class="g" id="ldup">복제</button><button class="g rm" id="ldel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>삭제</button></div>
     </div>
   
     </div></details>
@@ -738,17 +797,32 @@ details.sec>summary::after{margin-left:auto;border-color:#000}
     <div class="subcap">비율</div>
     <div class="row s"><span>비율</span><select id="ratio"><option value="">글 길이에 맞춤</option><option value="1/1" selected>1:1</option><option value="4/5">4:5</option><option value="3/4">3:4</option><option value="9/16">9:16</option><option value="16/9">16:9</option><option value="3/1">3:1 헤더</option></select></div>
     <div class="subcap">배경</div>
-    <div class="row s"><span>배경색</span><input type="color" id="cbg" value="#ffffff"></div>
-    <div class="bar"><label class="btn g">배경 이미지 추가<input id="bgfile" type="file" accept="image/*" hidden></label><button class="g" id="bgdel" hidden>배경 이미지 제거</button></div>
-    <div id="bgctl" hidden>
-      <div id="ctl2"></div>
-      <div class="row s"><span>덮는 색</span><input type="color" id="bgoc" value="#000000"></div>
-    </div></div></details>
+    <div id="bgseg"><button type="button" data-bg="color" class="on">단색</button><button type="button" data-bg="image">이미지</button><button type="button" data-bg="html">HTML</button></div><input type="hidden" id="bgm" value="color">
+    <div class="row s" id="bgcrow"><span>배경색</span><input type="color" id="cbg" value="#ffffff"></div>
+    <div id="bgimgbox">
+      <label class="btn g add"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg>배경 이미지 선택<input id="bgfile" type="file" accept="image/*" hidden></label>
+      <button class="g rm" id="bgdel" type="button" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>빼기</button>
+      <div id="bgctl" hidden>
+        <div id="ctl2"></div>
+        <div class="bgoh">오버레이</div>
+        <div class="row s"><span>색</span><input type="color" id="bgoc" value="#000000"></div>
+        <div id="ctl2o"></div>
+      </div>
+    </div>
+    <div id="bgcodebox">
+    <div class="bgh"><span class="bgt">배경 HTML</span></div>
+    <div class="bgex"><span>예시</span><button class="g" data-bgp="paddock" type="button">벨로체</button><button class="g rm bgclr" id="bgcclr" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 20H8.5l-4.2-4.3a1 1 0 0 1 0-1.4l10-10a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4L11.5 20"/><path d="M18 13.3L11.7 7"/></svg>비우기</button></div>
+    <div id="bgcwrap"><textarea id="bgcode" class="tx" spellcheck="false" placeholder="&lt;style&gt;\n  body { background: #e6f4fd; }\n&lt;/style&gt;\n&lt;div class=&quot;deco&quot;&gt;&lt;/div&gt;"></textarea>
+    <div id="bgstat" class="bgstat"></div>
+    <div class="bgtips"><p><b>&lt;style&gt;</b>와 HTML 태그로 꾸밀 수 있고, 스크립트는 막혀 있어요.</p><p>이미지·글꼴은 <b>data: 주소</b>로 넣은 것만 보여요. 인터넷 주소는 불러오지 않아요.</p><p><b>var(--cw)</b> 가로 · <b>var(--padx)</b> 좌우 여백 · <b>var(--pady)</b> 위아래 여백을 쓰면 카드 크기에 맞춰져요.</p><p>글 위로 올릴 장식에는 <b>data-layer="top"</b>을 붙이고, 그래도 묻히면 여백 값을 키워 보세요.</p></div></div>
+    </div>
+    </div></details>
   </div>
 
   <div class="panel view" id="vw"><button id="pvt" class="g" type="button">↕ 크게</button>
     <div id="stage"><div id="scaler"><div id="card" class="card"></div></div></div>
-     <div id="ovw" hidden>글이 카드보다 길어서 아래 주석·크레딧과 겹쳐요. 글자 크기를 줄이거나 가로 길이를 늘려 주세요.</div>
+     <div id="shw" hidden></div>
+    <div id="ovw" hidden>글이 카드보다 길어서 아래 주석·크레딧과 겹쳐요. 글자 크기를 줄이거나 가로 길이를 늘려 주세요.</div>
     <div class="bar">
       <button id="png">저장</button>
       <button id="cpy" class="g">복사</button>
@@ -889,14 +963,14 @@ const C = [
   ['cw','가로 길이',240,2400,10,600,'px','c'],
   ['tsz','제목 크기',16,80,1,32,'px'],
   ['ssz','부제 크기',12,60,1,20,'px'],
-  ['csz','크레딧 크기',9,30,1,11,'px'],
+  ['csz','크레딧 크기',9,30,1,12,'px'],
   ['size','본문 크기',14,40,1,16,'px'],
   ['ls','자간',-0.05,0.2,0.01,-0.03,'em'],
   ['sx','장평',0.8,1.2,0.01,0.98,''],
   ['lh','행간',1.3,2.6,0.05,1.4,''],
   ['gap','문단 간격',0,48,2,14,'px'],
   ['padx','가로 여백',10,200,2,50,'px'],
-  ['pady','세로 여백',10,200,2,50,'px'],
+  ['pady','세로 여백',10,200,2,60,'px'],
   ['tgap','제목 아래 여백',0,80,2,12,'px'],
   ['shs','그림자 크기',0,12,1,3,'px'],
   ['cgap','단 간격',0,100,2,24,'px','c'],
@@ -904,7 +978,7 @@ const C = [
   ['bgx','배경 가로',0,100,1,50,'%','b'],
   ['bgy','배경 세로',0,100,1,50,'%','b'],
   ['bgb','배경 블러',0,30,1,0,'px','b'],
-  ['bgoo','덮는 농도',0,100,1,0,'%','b']
+  ['bgoo','농도',0,100,1,20,'%','b']
 ];
 const rowHtml = ([k,l,mn,mx,st,v]) =>
   `<label class="row"><span>${l}</span><input type="range" id="${k}" min="${mn}" max="${mx}" step="${st}" value="${v}"><input type="number" id="n_${k}" step="${st}" value="${v}"></label>`;
@@ -913,13 +987,14 @@ $('ctlT').innerHTML = rowsFor(['tsz','ssz','tgap']);
 $('ctlC').innerHTML = rowsFor(['csz']);
 $('ctlB').innerHTML = rowsFor(['size','ls','sx','lh','gap']);
 $('ctlE').innerHTML = rowsFor(['shs']);
-$('ctl2').innerHTML = C.filter(c => c[7] === 'b').map(rowHtml).join('');
+$('ctl2').innerHTML = rowsFor(['bgz','bgx','bgy','bgb']);
+$('ctl2o').innerHTML = rowsFor(['bgoo']);
 $('ctl3').innerHTML = rowsFor(['cw','padx','pady','cgap']);
 const V = {};
 let bgImg = null;
 const HB = { cw:[200,3000], tsz:[8,200], ssz:[8,150], csz:[6,80], bgz:[100,500], bgx:[0,100], bgy:[0,100], bgb:[0,100], bgoo:[0,100], size:[6,200], ls:[-0.5,2], sx:[0.3,3], lh:[0.5,5], gap:[0,200], padx:[0,300], pady:[0,300], tgap:[0,200], shs:[0,30], cgap:[0,200], rad:[0,200] };
 const E = k => $(C.some(c => c[0] === k) ? 'n_' + k : k);
-const IDS = C.map(c => c[0]).concat(['ff','fg','cbg','al','va','iar','ratio','bgoc','ind','hl','hl2','hl3','tc1','tc2','tc3','ttl','sub','hd3','crc','crm','cal','tal','crcc','crmc','cols','fw','tw','sw','wb','ua','ub','uc','sq','qc','sp','pc','sn','nc','shd','shc']);
+const IDS = C.map(c => c[0]).concat(['ff','fg','cbg','al','va','iar','ratio','bgoc','ind','hl','hl2','hl3','tc1','tc2','tc3','ttl','sub','hd3','crc','crm','cal','tal','crcc','crmc','cols','fw','tw','sw','wb','ua','ub','uc','sq','qc','sp','pc','sn','nc','shd','shc','bgcode','bgm']);
 const imgs = [];
 const layers = [], bimgs = [];
 let notes = [];
@@ -1198,6 +1273,33 @@ function render() {
   if (scrollY !== y) scrollTo(0, y);
   if (vw && vw.scrollTop !== vt) vw.scrollTop = vt;
 }
+function hexSync() {
+  document.querySelectorAll('input.hx').forEach(t => {
+    const c = t._c; if (!c || document.activeElement === t) return;
+    t.value = c.value.toUpperCase();
+  });
+}
+function hexify() {
+  document.querySelectorAll('input[type=color]').forEach(c => {
+    if (c.dataset.hx || c.parentElement.hidden || c.closest('.bcw') || c.closest('#cpop')) return;
+    c.dataset.hx = '1';
+    const w = document.createElement('span'); w.className = 'cwx';
+    const t = document.createElement('input');
+    t._c = c; t.type = 'text'; t.className = 'hx'; t.maxLength = 7; t.spellcheck = false; t.value = c.value.toUpperCase();
+    c.before(w); w.append(c, t);
+    t.addEventListener('input', () => {
+      let v = t.value.trim(); if (v && v[0] !== '#') v = '#' + v;
+      if (/^#[0-9a-fA-F]{3}$/.test(v)) v = '#' + [...v.slice(1)].map(x => x + x).join('');
+      if (/^#[0-9a-fA-F]{6}$/.test(v)) { c.value = v.toLowerCase(); c.dispatchEvent(new Event('input', { bubbles: true })); }
+    });
+    t.addEventListener('blur', () => { t.value = c.value.toUpperCase(); });
+    c.addEventListener('input', () => { if (document.activeElement !== t) t.value = c.value.toUpperCase(); });
+  });
+}
+function bgStat() {
+  const el = $('bgstat'); if (!el) return;
+  el.textContent = $('bgcode').value.trim() ? '적용됨 · ' + Math.round(card.offsetWidth) + ' × ' + Math.round(card.offsetHeight) + 'px' : '코드를 넣으면 카드 뒤에 깔려요';
+}
 function render0() {
   const st = card.style; notes = []; edUpd(); $('indb').classList.toggle('on', $('ind').checked);
   C.forEach(([k,,,,,,u]) => {
@@ -1216,10 +1318,10 @@ function render0() {
     document.querySelector(`[data-t="h${n}"]`).style.setProperty('--sw', $(n === 1 ? 'hl' : 'hl' + n).value);
   });
   if (typeof gpSync === 'function') gpSync();
-  st.setProperty('--cols', $('cols').value);
+  st.setProperty('--cols', $('cols').value === '1' ? 'auto' : $('cols').value);
   st.setProperty('--bgf', $('cbg').value);
   st.setProperty('--al', $('al').value);
-  st.setProperty('--va', $('va').value);
+  st.setProperty('--va', $('va').value === 'center' ? 'safe center' : $('va').value);
   st.setProperty('--iar', $('iar').value);
   st.aspectRatio = $('ratio').value; $('ratio').dataset.p = $('ratio').value;
   card.classList.toggle('ind', $('ind').checked); 
@@ -1246,7 +1348,12 @@ function render0() {
     else { const ih = inl(raw.replace(/\s+$/, '')), um = ih.match(/class="ul" data-v="([123])"/); h += `<p class="t${um ? ' dl' : ''}"${um ? ` data-v="${um[1]}"` : ''}>${ih}</p>`; }
   });
   $('bgctl').hidden = !bgImg; $('bgdel').hidden = !bgImg;
-  const bgHtml = bgImg ? `<div class="bgl" style="inset:${-V.bgb * 2}px;background-image:url('${bgImg}');background-position:${V.bgx}% ${V.bgy}%;transform:scale(${V.bgz / 100});transform-origin:${V.bgx}% ${V.bgy}%;filter:blur(${V.bgb}px)"></div><div class="bgo" style="background:${$('bgoc').value};opacity:${V.bgoo / 100}"></div>` : '';
+  const bgM = $('bgm').value || 'color';
+  $('bgseg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.bg === bgM));
+  $('bgcrow').style.display = bgM === 'color' ? '' : 'none'; segSync();
+  $('bgimgbox').hidden = bgM !== 'image'; $('bgcodebox').hidden = bgM !== 'html';
+  const CD = bgM === 'html' ? bgCode() : { b: '', t: '' };
+  const bgHtml = (bgImg && bgM === 'image') ? `<div class="bgl" style="inset:${-V.bgb * 2}px;background-image:url('${bgImg}');background-position:${V.bgx}% ${V.bgy}%;transform:scale(${V.bgz / 100});transform-origin:${V.bgx}% ${V.bgy}%;filter:blur(${V.bgb}px)"></div>${CD.b}<div class="bgo" style="background:${$('bgoc').value};opacity:${V.bgoo / 100}"></div>` : CD.b;
   const ta = $('tal').value || $('al').value;
   let top = '';
   if ($('ttl').value) top += `<p class="t tt" style="font-size:${V.tsz}px;text-align:${ta};font-weight:${$('tw').value};margin-bottom:${V.tgap}px">${inl($('ttl').value)}</p>`;
@@ -1271,8 +1378,12 @@ function render0() {
   }
   card.innerHTML = bgHtml + top
     + tp.map(([b, k]) => bf(b, k, `margin-bottom:${b.gap}px;`)).join('') + mid
-    + bt.map(([b, k]) => bf(b, k, `margin-top:${b.gap}px;`)).join('') + fns + cr;
+    + bt.map(([b, k]) => bf(b, k, `margin-top:${b.gap}px;`)).join('') + fns + cr + CD.t;
   card.classList.toggle('crpin', !!card.querySelector(':scope > .t.cr'));
+  { /* 맨 아래 글의 아래 간격 제거 — 안 지우면 세로 가운데 정렬이 간격의 절반만큼 위로 쏠려요 */
+    const fl = [...card.children].filter(c => getComputedStyle(c).position !== 'absolute');
+    const last = fl[fl.length - 1];
+    if (last) { const bd = last.matches('.bd') ? last : last.querySelector('.bd'); const lt = bd ? bd.lastElementChild : (last.classList.contains('t') ? last : null); if (lt) lt.style.marginBottom = '0'; } }
   card.insertAdjacentHTML('beforeend', layers.map((L, k) => {
     if (!sOn || !imgs[L.i]) return '';
     const u = stkBake(L), P = stkPad(L);
@@ -1286,6 +1397,8 @@ function render0() {
   const tk = JSON.stringify([bimgs.map(b => b.i), bsel, layers.map(L => L.i), sel]); if (tk !== thumbKey) { thumbKey = tk; thumbs(); }
   if (SL) syncL(SL);
   autoShrink();
+  hexSync();
+  bgStat();
   fit();
   persist();
 }
@@ -1307,9 +1420,8 @@ function centerBody() {
   const t = Math.max(0, Math.min(pb - pt, free));
   if (t > 0) card.style.setProperty('--ptx', t + 'px');
 }
-function overflowWarn() {
-  const w = $('ovw'); if (!w) return;
-  if (!$('ratio').value) { w.hidden = true; return; }
+function setCsz(px) { card.style.setProperty('--csz', px + 'px'); card.querySelectorAll('.t.cr').forEach(e => { e.style.fontSize = px + 'px'; }); }
+function isOver() {
   const bd = card.querySelector(':scope > .bd');
   let over = $('cols').value === '2' && !!bd && bd.scrollWidth > bd.clientWidth + 1;
   if (!over) {
@@ -1318,18 +1430,35 @@ function overflowWarn() {
     let bot = 0;
     [...card.children].forEach(c => { if (getComputedStyle(c).position === 'absolute') return; bot = Math.max(bot, c.offsetTop + c.offsetHeight); });
     card.style.justifyContent = jc;
-    over = bot - (parseFloat(card.style.getPropertyValue('--ptx')) || 0) + pb - (V.gap || 0) > card.clientHeight + 1;   // 문단 간격만큼 여유를 두고, 진짜로 주석·크레딧에 닿을 때만 알려요
+    over = bot - (parseFloat(card.style.getPropertyValue('--ptx')) || 0) + pb - (V.gap || 0) > card.clientHeight + 1;   // 문단 간격만큼 여유를 두고, 진짜로 주석·크레딧에 닿을 때만 넘친 걸로 봐요
   }
-  w.hidden = !over;
+  return over;
 }
+function overflowWarn() {
+  const w = $('ovw'); if (!w) return;
+  w.hidden = !$('ratio').value || !isOver();
+}
+const AUTOFIT = ['16/9', '3/1'], AUTOFIT_K = 0.46;   // 이 비율에서만 글이 넘치면 본문 크기를 자동으로 줄여요 (윳!처럼 설정한 크기의 약 46%까지)
 function autoShrink() {
-  // 글자 크기 자동 줄이기는 껐어요: 글자 크기는 항상 설정한 값 그대로예요. 넘치면 경고만 띄워요.
   card.classList.remove('fx2');
-  card.style.setProperty('--size', V.size + 'px'); layoutFns();
+  card.style.setProperty('--size', V.size + 'px'); card.style.removeProperty('--imgk'); setCsz(V.csz); layoutFns();
+  let fitted = 0;
   if ($('ratio').value) {
     const bd = card.querySelector(':scope > .bd');
     if ($('cols').value === '2' && bd) { card.classList.add('fx2'); layoutFns(); }   // 2단(소설형): 왼쪽 단부터 채우고 넘치면 오른쪽 단으로
+    if (AUTOFIT.includes($('ratio').value) && isOver()) {
+      const set = z => { card.style.setProperty('--size', z + 'px'); card.style.setProperty('--imgk', z / V.size); setCsz(Math.max(6, V.csz * z / V.size)); layoutFns(); };   // 사진·크레딧도 글자와 같은 비율로 같이 줄어요
+      let lo = Math.max(6, V.size * AUTOFIT_K), hi = V.size;
+      set(lo);
+      if (!isOver()) {
+        while (hi - lo > 0.25) { const mid = (lo + hi) / 2; set(mid); if (isOver()) hi = mid; else lo = mid; }
+        lo = Math.floor(lo * 2) / 2; set(lo);
+      }
+      fitted = lo;
+    }
   }
+  const sw = $('shw');
+  if (sw) { sw.hidden = !fitted; if (fitted) sw.textContent = `글이 길어서 본문 크기를 ${V.size}px → ${fitted}px로 자동으로 줄였어요.`; }
   overflowWarn();
   refreshRs();
 }
@@ -1373,6 +1502,151 @@ function syncL(L) {
   $('llock').textContent = L.lock ? '잠금 해제' : '잠금'; $('llock').classList.toggle('on', !!L.lock);
   ['lw', 'nlw', 'lx', 'ly'].forEach(id => { $(id).disabled = !!L.lock; });
 }
+
+function scopeCss(t) {
+  try {
+    const sh = new CSSStyleSheet(); sh.replaceSync(t);
+    const go = rs => [...rs].map(r => {
+      if (r.type === 1) return r.selectorText.split(/,(?![^(]*\))/).map(x => { x = x.trim(); return /^(html|body|:root)(?![\w-])/.test(x) ? x.replace(/^(html|body|:root)/, '.bgc') : '.bgc ' + x; }).join(',') + '{' + r.style.cssText + '}';
+      if (r.type === 4) return '@media ' + r.media.mediaText + '{' + go(r.cssRules) + '}';
+      if (r.type === 7 || r.type === 5) return r.cssText;
+      return '';
+    }).join('');
+    return go(sh.cssRules);
+  } catch (e) { return ''; }
+}
+/* SVG 필터(노이즈 질감 등)를 쓴 배경 이미지는 저장할 때 검게 나와요 → 일반 이미지(PNG)로 바꿔서 써요. 못 바꾸면 질감만 빼고 색은 그대로 둬요 */
+const svgPngCache = new Map(), svgPngBusy = new Set(); let svgPngWait = [];
+const safeDec = t => { try { return decodeURIComponent(t); } catch (e) { return t; } };
+function svgToPng(raw) {
+  if (svgPngCache.has(raw)) return svgPngCache.get(raw);
+  if (!svgPngBusy.has(raw)) {
+    svgPngBusy.add(raw);
+    const pr = (async () => {
+      const dec = safeDec(raw);
+      const w = +((dec.match(/\swidth=['"]?(\d+)/) || [])[1]) || 300, h = +((dec.match(/\sheight=['"]?(\d+)/) || [])[1]) || 300;
+      const im = new Image();
+      await new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = raw; });
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(im, 0, 0, w, h);
+      svgPngCache.set(raw, c.toDataURL('image/png'));
+    })().catch(() => svgPngCache.set(raw, null)).finally(() => { svgPngBusy.delete(raw); render(); });
+    svgPngWait.push(pr);
+  }
+  return undefined;
+}
+function svgFix(t) {
+  return t.replace(/url\(\s*"(data:image\/svg\+xml[^"]*)"\s*\)|url\(\s*'(data:image\/svg\+xml[^']*)'\s*\)/g, (m, a, b) => {
+    const raw = a || b;
+    if (!/<fe[A-Z]|<filter|filter=/.test(safeDec(raw))) return m;
+    const png = svgToPng(raw);
+    return png ? `url("${png}")` : 'linear-gradient(transparent,transparent)';
+  });
+}
+function bgCode() {
+  const raw = $('bgcode').value.trim(); if (!raw) return { b: '', t: '' };
+  try {
+    const d = new DOMParser().parseFromString('<!doctype html><body>' + raw, 'text/html');
+    let css = [...d.querySelectorAll('style')].map(x => x.textContent).join('\n');
+    d.querySelectorAll('style,script,iframe,object,embed,link,meta,base,frame,form').forEach(n => n.remove());
+    const okU = v => /^\s*(data:|#)/i.test(v);
+    const clean = t => svgFix(t.replace(/@import[^;]*;?/gi, '').replace(/url\(\s*(?!['"]?\s*(?:data:|#|%23))[^)]*\)/gi, 'none'));
+    d.body.querySelectorAll('*').forEach(n => [...n.attributes].forEach(a => {
+      const k = a.name.toLowerCase();
+      if (k.startsWith('on') || (['src', 'href', 'xlink:href', 'srcset'].includes(k) && !okU(a.value))) n.removeAttribute(a.name);
+      else if (k === 'style') n.setAttribute('style', clean(a.value));
+    }));
+    css = scopeCss(clean(css));
+    const wrap = (c, h) => `<div class="bgc ${c}" style="--k:${V.cw / 1080}"><style>${css}</style><div class="bgi">${h}</div></div>`;
+    let bk = '', tp = '';
+    [...d.body.children].forEach(n => { if (n.getAttribute('data-layer') === 'top') tp += n.outerHTML; else bk += n.outerHTML; });
+    return { b: wrap('bk', bk), t: tp ? wrap('tp', tp) : '' };
+  } catch (e) { return { b: '', t: '' }; }
+}
+const BGP = {
+paddock: `<style>
+/* Veloce Moto — 패독 출입증 스타일. 출입증 카드(.pf) 하나에 태그·홈·3분할 선·체커를 전부 붙였어요 (가로 여백 ≈ 84 · 세로 여백 ≈ 112 권장) */
+body { --u: calc(var(--k) * 1px);
+  background:
+    radial-gradient(60% 40% at 100% 0%, rgba(225,6,0,.22), transparent 70%),
+    radial-gradient(55% 35% at 0% 100%, rgba(225,6,0,.12), transparent 70%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.022) 0 calc(2*var(--u)), transparent calc(2*var(--u)) calc(6*var(--u))),
+    repeating-linear-gradient(-45deg, rgba(0,0,0,.28) 0 calc(2*var(--u)), transparent calc(2*var(--u)) calc(6*var(--u))),
+    linear-gradient(180deg, #07080a, #0b0c0f); }
+.pf { position:absolute; left:calc(var(--padx) - 36*var(--u)); right:calc(var(--padx) - 36*var(--u)); top:calc(var(--pady) - 64*var(--u)); bottom:calc(var(--pady) - 64*var(--u)); box-sizing:border-box; border:calc(1.5*var(--u)) solid rgba(255,255,255,.16); border-radius:calc(6*var(--u)); background:repeating-linear-gradient(115deg, rgba(255,255,255,.03) 0 calc(2*var(--u)), transparent calc(2*var(--u)) calc(22*var(--u))), linear-gradient(180deg, #14161b, #17191f); box-shadow:0 calc(6*var(--u)) calc(24*var(--u)) rgba(0,0,0,.55); }
+.pf>i, .pf>div { position:absolute; display:block; }
+.bd { left:calc(-1.5*var(--u)); top:calc(-1.5*var(--u)); bottom:calc(-1.5*var(--u)); width:calc(8*var(--u)); background:#e10600; border-radius:calc(6*var(--u)) 0 0 calc(6*var(--u)); }
+.sl { left:50%; transform:translateX(-50%); top:calc(10*var(--u)); width:calc(96*var(--u)); height:calc(22*var(--u)); border-radius:calc(11*var(--u)); background:#3a3d45; box-shadow:inset 0 calc(2*var(--u)) calc(4*var(--u)) rgba(0,0,0,.5); }
+.pf>.tg { left:calc(26*var(--u)); top:calc(-22*var(--u)); height:calc(44*var(--u)); padding:0 calc(34*var(--u)); display:flex; align-items:center; justify-content:center; background:#e10600; transform:skewX(-14deg); box-shadow:0 calc(5*var(--u)) calc(18*var(--u)) rgba(225,6,0,.5); }
+.tg span { display:block; transform:skewX(14deg); font:italic 700 calc(23*var(--u))/1 Georgia, 'Times New Roman', serif; letter-spacing:.1em; color:#fff; white-space:nowrap; text-align:center; padding-top:calc(1*var(--u)); }
+.no { right:calc(22*var(--u)); top:calc(10*var(--u)); font:italic 600 calc(12*var(--u))/calc(22*var(--u)) Georgia, 'Times New Roman', serif; letter-spacing:.14em; color:#8a96a8; }
+.pf>.sg { left:calc(30*var(--u)); right:calc(22*var(--u)); bottom:calc(30*var(--u)); height:calc(4*var(--u)); display:flex; gap:calc(4*var(--u)); }
+.sg b { flex:1; display:block; }
+.sg b:nth-child(1) { background:#e10600; } .sg b:nth-child(2) { background:#f2f2f2; } .sg b:nth-child(3) { background:#3a3d45; }
+.ck { left:calc(6.5*var(--u)); right:calc(-1.5*var(--u)); bottom:calc(-1.5*var(--u)); height:calc(16*var(--u)); background:conic-gradient(#f2f2f2 25%, #14161b 0 50%, #f2f2f2 0 75%, #14161b 0) 0 0/calc(16*var(--u)) calc(16*var(--u)); border-radius:0 0 calc(6*var(--u)) 0; }
+
+.kb { position:absolute; left:0; right:0; top:0; height:calc(10*var(--u)); background:repeating-linear-gradient(-55deg, #e10600 0 calc(18*var(--u)), #f2f2f2 calc(18*var(--u)) calc(36*var(--u))); opacity:.92; }
+.kb2 { top:auto; bottom:0; height:calc(10*var(--u)); opacity:.5; }
+.lt { position:absolute; right:calc(var(--padx) - 36*var(--u)); top:calc(var(--pady) - 101.5*var(--u)); display:flex; gap:calc(8*var(--u)); }
+.lt b { display:block; width:calc(14*var(--u)); height:calc(14*var(--u)); border-radius:50%; background:#2a2d34; box-shadow:inset 0 calc(1*var(--u)) calc(2*var(--u)) rgba(0,0,0,.6); }
+.lt b:nth-child(-n+3) { background:#e10600; box-shadow:0 0 calc(10*var(--u)) rgba(225,6,0,.75), inset 0 calc(-2*var(--u)) calc(3*var(--u)) rgba(0,0,0,.35); }
+.tm { position:absolute; left:calc(var(--padx) - 36*var(--u)); right:calc(var(--padx) - 36*var(--u)); bottom:calc(var(--pady) - 100*var(--u)); display:flex; justify-content:space-between; align-items:center; font:600 calc(11*var(--u))/1 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing:.16em; color:#7b8494; text-transform:uppercase; }
+.tm em { font-style:normal; color:#e10600; }
+.tm i { display:inline-block; width:calc(7*var(--u)); height:calc(7*var(--u)); border-radius:50%; background:#27c46b; margin-right:calc(8*var(--u)); box-shadow:0 0 calc(8*var(--u)) rgba(39,196,107,.8); vertical-align:middle; }
+.vt { position:absolute; top:50%; font:italic 600 calc(12*var(--u))/1 Georgia, 'Times New Roman', serif; letter-spacing:.42em; color:#586070; white-space:nowrap; text-transform:uppercase; writing-mode:vertical-rl; }
+.vl { left:max(calc(4*var(--u)), calc(var(--padx) - 72.5*var(--u))); transform:translateY(-50%) rotate(180deg); }
+.vr { right:max(calc(4*var(--u)), calc(var(--padx) - 72.5*var(--u))); transform:translateY(-50%); }
+.bk { width:calc(18*var(--u)); height:calc(18*var(--u)); border:0 solid #4a4f5b; }
+.vt, .lt, .tm { z-index:2; }
+.bk1 { left:calc(-32*var(--u)); top:calc(-32*var(--u)); border-width:calc(1.5*var(--u)) 0 0 calc(1.5*var(--u)); }
+.bk2 { right:calc(-32*var(--u)); top:calc(-32*var(--u)); border-width:calc(1.5*var(--u)) calc(1.5*var(--u)) 0 0; }
+.bk3 { left:calc(-32*var(--u)); bottom:calc(-32*var(--u)); border-width:0 0 calc(1.5*var(--u)) calc(1.5*var(--u)); }
+.bk4 { right:calc(-32*var(--u)); bottom:calc(-32*var(--u)); border-width:0 calc(1.5*var(--u)) calc(1.5*var(--u)) 0; }
+</style>
+
+<i class="kb"></i><i class="kb kb2"></i>
+<div class="vt vl">Veloce Moto</div><div class="vt vr">Speed Before Everything.</div>
+<div class="lt"><b></b><b></b><b></b><b></b><b></b></div>
+<div class="tm"><span><em>S1</em> 28.412 &nbsp; <em>S2</em> 31.077 &nbsp; <em>S3</em> --.---</span><span><i></i>Pit Lane Open</span></div>
+
+<div class="pf">
+<i class="bd"></i>
+<i class="sl"></i>
+<div class="tg"><span>Riccardo × Alessio</span></div>
+<div class="no">No. 01</div>
+<div class="sg"><b></b><b></b><b></b></div>
+<i class="ck"></i>
+<i class="bk bk1"></i><i class="bk bk2"></i><i class="bk bk3"></i><i class="bk bk4"></i>
+</div>`
+};
+const BGFG = { paddock: '#f2f2f2' };
+/* 새 예시는 장식이 바깥 여백에 있어서, 누르면 여백을 카드 가로 길이에 맞춰 넓혀 줘요 */
+const BGPAD = { paddock: [98, 132] };
+const fire = e => e.dispatchEvent(new Event('input', { bubbles: true }));
+$('bgcode').addEventListener('input', () => render());
+document.querySelectorAll('[data-bgp]').forEach(b => {
+  b.onclick = () => { $('bgcode').value = BGP[b.dataset.bgp]; const f = BGFG[b.dataset.bgp]; if (f && $('fg').value.toLowerCase() !== f) { $('fg').value = f; fire($('fg')); }
+    const pd = BGPAD[b.dataset.bgp]; if (pd) { const k = (+$('cw').value || 1080) / 1080; [['padx', pd[0]], ['pady', pd[1]]].forEach(([id, v]) => { const el = $(id); const n = Math.max(+el.min || 10, Math.min(+el.max || 200, Math.round(v * k / 2) * 2)); if (+el.value !== n) { el.value = n; fire(el); } }); }
+    render(); };
+});
+function segSync() {
+  document.querySelectorAll('.sgc').forEach(g => { const sel = g.previousElementSibling; [...g.children].forEach((b, i) => b.classList.toggle('on', i === sel.selectedIndex)); });
+}
+document.querySelectorAll('select').forEach(sel => {
+  const g = document.createElement('div'); g.className = 'sgc';
+  g.innerHTML = [...sel.options].map((o, i) => `<button type="button" data-i="${i}">${esc(o.textContent)}</button>`).join('');
+  g.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    sel.selectedIndex = +b.dataset.i;
+    sel.dispatchEvent(new Event('input', { bubbles: true })); sel.dispatchEvent(new Event('change', { bubbles: true }));
+    segSync();
+  };
+  sel.style.display = 'none'; sel.after(g);
+});
+segSync();
+hexify();
+$('bgseg').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('bgm').value = b.dataset.bg; render(); };
+$('bgcclr').onclick = () => { $('bgcode').value = ''; render(); };
 function fit() {
   $('stage').style.maxWidth = V.cw + 'px'; $('scaler').style.width = V.cw + 'px';
   const s = Math.min(1, $('stage').clientWidth / V.cw); SC = s;
@@ -1503,12 +1777,48 @@ async function fontCSS(root) {
   }
   return out;
 }
+/* 저장할 때 SVG 필터(노이즈 질감 등)를 쓴 배경 이미지는 필터가 빠져 검은색으로 나와요 → 저장 직전에 일반 이미지(PNG)로 바꿔서 저장하고, 끝나면 되돌려요 */
+const svgBgCache = new Map();
+async function rasterSvgBg(root) {
+  const undo = [];
+  for (const el of [root, ...root.querySelectorAll('*')]) {
+    const bi = getComputedStyle(el).backgroundImage;
+    if (!bi || bi === 'none' || !/data:image\/svg\+xml/i.test(bi)) continue;
+    let out = bi, changed = false;
+    for (const m of [...bi.matchAll(/url\("(data:image\/svg\+xml[^"]*)"\)/g)]) {
+      const raw = m[1];
+      let dec = raw; try { dec = decodeURIComponent(raw); } catch (e) {}
+      if (!/<fe[A-Z]|filter=|<filter/.test(dec)) continue;
+      try {
+        if (!svgBgCache.has(raw)) {
+          const w = +((dec.match(/\swidth=['"]?(\d+)/) || [])[1]) || 300, h = +((dec.match(/\sheight=['"]?(\d+)/) || [])[1]) || 300;
+          const im = new Image();
+          await new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = raw; });
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          c.getContext('2d').drawImage(im, 0, 0, w, h);
+          svgBgCache.set(raw, c.toDataURL('image/png'));
+        }
+        out = out.split(m[0]).join(`url("${svgBgCache.get(raw)}")`); changed = true;
+      } catch (e) { /* 못 바꾸면 그대로 */ }
+    }
+    if (!changed) continue;
+    const prev = el.style.getPropertyValue('background-image'), pr = el.style.getPropertyPriority('background-image');
+    el.style.setProperty('background-image', out, 'important');
+    undo.push(() => { el.style.removeProperty('background-image'); if (prev) el.style.setProperty('background-image', prev, pr); });
+  }
+  return () => undo.forEach(f => f());
+}
 async function makeImg(fmt) {
   if (sel >= 0 || bsel >= 0) { sel = -1; bsel = -1; render(); }
   const o = { pixelRatio: 2, cacheBust: true, backgroundColor: $('cbg').value };
   try { o.fontEmbedCSS = await fontCSS(card); } catch (e) { o.skipFonts = true; }
-  await htmlToImage.toPng(card, o); // first call warms up fonts and images for Safari
-  return fmt === 'jpg' ? await htmlToImage.toJpeg(card, { ...o, quality: .95 }) : await htmlToImage.toPng(card, o);
+  if (svgPngWait.length) { await Promise.all(svgPngWait.splice(0)); }
+  let restore = () => {};
+  try { restore = await rasterSvgBg(card); } catch (e) {}
+  try {
+    await htmlToImage.toPng(card, o); // first call warms up fonts and images for Safari
+    return fmt === 'jpg' ? await htmlToImage.toJpeg(card, { ...o, quality: .95 }) : await htmlToImage.toPng(card, o);
+  } finally { restore(); }
 }
 // 저장 이름: YYMMDD_n (같은 날 저장할 때마다 n이 1, 2, 3… 늘어나요)
 function nextName() {
@@ -1605,11 +1915,17 @@ var RS = [];
   const ok = e => ids.has(baseId(e.id)) && e.type !== 'file';
   document.querySelectorAll('.app input[id], .app select[id]').forEach(e => { if (ok(e)) { const r = e.closest('.row, .chk'); if (r) rows.add(r); } });
   rows.forEach(r => {
-    const ctl = [...r.querySelectorAll('input[id], select[id]')].filter(ok);
+    let ctl = [...r.querySelectorAll('input[id], select[id]')].filter(ok);
+    if (ctl.some(e => e.type === 'color') && ctl.some(e => e.type !== 'color' && e.type !== 'checkbox')) ctl = ctl.filter(e => e.type === 'color');
     if (!ctl.length) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'rs'; b.textContent = '↺'; b.title = '기본값으로'; b.setAttribute('aria-label', '기본값으로 되돌리기');
     const host = r.classList.contains('row') && r.firstElementChild && r.firstElementChild.tagName === 'SPAN' ? r.firstElementChild : r;
-    host.appendChild(b);
+    const colorOnly = ctl.every(e => e.type === 'color' || e.type === 'checkbox') && ctl.some(e => e.type === 'color');
+    if (colorOnly) {
+      const col = ctl.find(e => e.type === 'color');
+      const w = document.createElement('span'); w.className = 'cw';
+      col.parentNode.insertBefore(w, col); w.appendChild(b); w.appendChild(col);
+    } else host.appendChild(b);
     RS.push({ b, ctl, defOf });
     b.onclick = ev => {
       ev.preventDefault(); ev.stopPropagation();
