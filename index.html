@@ -1803,5 +1803,24 @@ gpSync();
   ['pointerup','pointercancel'].forEach(function(n){g.addEventListener(n,function(){on=false;});});
 })();
 </script>
+<script>
+/* ▼ 서식 버튼·하단 버튼을 누른 직후 화면이 위아래로 튀는 것 막기 (누르기 전 위치를 0.7초 동안 지켜요) */
+(function(){
+  var box=document.querySelector('.edbox'),y=null,until=0,moved=false,raf=0;
+  if(!box)return;
+  function hold(){
+    if(y==null)return;
+    if(Date.now()>until||moved){y=null;return;}
+    if(Math.abs(scrollY-y)>1)scrollTo(0,y);
+    raf=requestAnimationFrame(hold);
+  }
+  box.addEventListener('pointerdown',function(e){
+    if(!e.target.closest('.tb,.edft'))return;
+    y=scrollY;until=Date.now()+700;moved=false;
+    cancelAnimationFrame(raf);raf=requestAnimationFrame(hold);
+  },true);
+  addEventListener('touchmove',function(){moved=true;},{passive:true});
+})();
+</script>
 </body>
 </html>
