@@ -1684,7 +1684,20 @@ const BGFG = { paddock: '#f2f2f2', marseille: '#26314a' };
 /* 새 예시는 장식이 바깥 여백에 있어서, 누르면 여백을 카드 가로 길이에 맞춰 넓혀 줘요 */
 const BGPAD = { paddock: [98, 132], marseille: [86, 120] };
 const fire = e => e.dispatchEvent(new Event('input', { bubbles: true }));
-$('bgcode').addEventListener('input', () => render());
+/* 직접 넣은 코드에 --px / --py 값이 있으면 가로·세로 여백 슬라이더도 맞춰 줘요 (가로 1080 기준) */
+const bgPadSeen = {};
+function bgPadSync() {
+  const code = $('bgcode').value, k = (+$('cw').value || 1080) / 1080;
+  [['padx', 'px'], ['pady', 'py']].forEach(([id, key]) => {
+    const m = code.match(new RegExp('--' + key + '\\s*:\\s*(?:max\\(\\s*var\\(--pad[xy]\\)\\s*,\\s*)?(?:calc\\(\\s*)?(\\d+(?:\\.\\d+)?)(?:px)?(?=\\s*(?:\\*\\s*var\\(--u\\)|[);}<]|$))'));
+    const v = m ? m[1] : null;
+    if (v === bgPadSeen[id]) return;
+    bgPadSeen[id] = v; if (v === null) return;
+    const el = $(id), n = Math.max(+el.min || 10, Math.min(+el.max || 200, Math.round(v * k / 2) * 2));
+    if (+el.value !== n) { el.value = n; fire(el); }
+  });
+}
+$('bgcode').addEventListener('input', () => { bgPadSync(); render(); });
 document.querySelectorAll('[data-bgp]').forEach(b => {
   b.onclick = () => { $('bgcode').value = BGP[b.dataset.bgp]; const f = BGFG[b.dataset.bgp]; if (f && $('fg').value.toLowerCase() !== f) { $('fg').value = f; fire($('fg')); }
     const pd = BGPAD[b.dataset.bgp]; if (pd) { const k = (+$('cw').value || 1080) / 1080; [['padx', pd[0]], ['pady', pd[1]]].forEach(([id, v]) => { const el = $(id); const n = Math.max(+el.min || 10, Math.min(+el.max || 200, Math.round(v * k / 2) * 2)); if (+el.value !== n) { el.value = n; fire(el); } }); }
