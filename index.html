@@ -811,7 +811,7 @@ details.sec>summary::after{margin-left:auto;border-color:#000}
     </div>
     <div id="bgcodebox">
     <div class="bgh"><span class="bgt">배경 HTML</span></div>
-    <div class="bgex"><span>예시</span><button class="g" data-bgp="paddock" type="button">벨로체</button><button class="g rm bgclr" id="bgcclr" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 20H8.5l-4.2-4.3a1 1 0 0 1 0-1.4l10-10a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4L11.5 20"/><path d="M18 13.3L11.7 7"/></svg>비우기</button></div>
+    <div class="bgex"><span>예시</span><button class="g" data-bgp="paddock" type="button">벨로체</button><button class="g" data-bgp="marseille" type="button">마르세유</button><button class="g rm bgclr" id="bgcclr" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 20H8.5l-4.2-4.3a1 1 0 0 1 0-1.4l10-10a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4L11.5 20"/><path d="M18 13.3L11.7 7"/></svg>비우기</button></div>
     <div id="bgcwrap"><textarea id="bgcode" class="tx" spellcheck="false" placeholder="&lt;style&gt;\n  body { background: #e6f4fd; }\n&lt;/style&gt;\n&lt;div class=&quot;deco&quot;&gt;&lt;/div&gt;"></textarea>
     <div id="bgstat" class="bgstat"></div>
     <div class="bgtips"><p><b>&lt;style&gt;</b>와 HTML 태그로 꾸밀 수 있고, 스크립트는 막혀 있어요.</p><p>이미지·글꼴은 <b>data: 주소</b>로 넣은 것만 보여요. 인터넷 주소는 불러오지 않아요.</p><p><b>var(--cw)</b> 가로 · <b>var(--padx)</b> 좌우 여백 · <b>var(--pady)</b> 위아래 여백을 쓰면 카드 크기에 맞춰져요.</p><p>글 위로 올릴 장식에는 <b>data-layer="top"</b>을 붙이고, 그래도 묻히면 여백 값을 키워 보세요.</p></div></div>
@@ -1617,11 +1617,58 @@ body { --u: calc(var(--k) * 1px);
 <div class="sg"><b></b><b></b><b></b></div>
 <i class="ck"></i>
 <i class="bk bk1"></i><i class="bk bk2"></i><i class="bk bk3"></i><i class="bk bk4"></i>
+</div>`,
+
+marseille: `<style>
+/* 한낮 마르세유 엽서 — 글 뒤에 남색 유리 엽서 패널(.pf)을 깔아서 흰 글씨가 읽혀요 (가로 여백 ≈ 50 · 세로 여백 ≈ 60 이상 권장) */
+body { --u:calc(var(--k)*1px); --sh:max(calc(70*var(--u)),11%);
+  background:linear-gradient(180deg,#58a4e8 0%,#86c0ef 30%,#bcdcf3 58%,#e3f1f8 80%,#f6f3e2 100%); }
+.bgi>i { position:absolute; display:block; }
+.fg { left:80%; top:-6%; width:150%; aspect-ratio:1; transform:translate(-50%,-50%); background:radial-gradient(circle closest-side,rgba(255,255,250,.96),rgba(255,248,236,.7) 7%,rgba(255,240,222,.4) 18%,rgba(255,236,214,.17) 36%,rgba(255,240,226,.05) 62%,transparent); }
+.fc { height:calc(52*var(--u)); background:radial-gradient(ellipse closest-side,rgba(255,255,255,.75),rgba(255,255,255,0)); }
+.fc1 { top:15%; left:6%; width:62%; }
+.fc2 { top:27%; left:34%; width:80%; opacity:.8; }
+.fc3 { top:41%; left:-10%; width:50%; opacity:.7; }
+.fc4 { top:55%; left:22%; width:68%; opacity:.55; }
+.fh { left:0; right:0; bottom:calc(var(--sh) - 1px); height:max(calc(50*var(--u)),9%); background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath fill='%23d3e6f2' d='M0 120V70L90 50L170 62L250 28L330 52L410 44L470 80L560 96L720 100L900 96L1000 84L1090 60L1180 40L1260 58L1340 36L1440 56V120z'/%3E%3Cpath fill='%23b9d3e2' d='M0 120V92L110 72L200 86L300 60L380 82L460 100L720 108L980 100L1060 90L1150 70L1250 88L1340 66L1440 80V120z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat; }
+.fs { left:0; right:0; bottom:0; height:var(--sh); background:linear-gradient(180deg,#9fdde2 0%,#46b9c8 40%,#1f8fbf 100%); box-shadow:inset 0 1px 0 rgba(255,255,255,.9); }
+.fs::before { content:''; position:absolute; left:0; right:0; top:0; bottom:0; opacity:.85; background:radial-gradient(ellipse 9% 100% at 80% 0,rgba(255,250,236,.65),rgba(255,255,255,.28) 45%,transparent 75%),repeating-linear-gradient(90deg,transparent 0 70px,rgba(255,255,255,.4) 70px 90px,transparent 90px 190px) 0 22%/100% 1px no-repeat,repeating-linear-gradient(90deg,transparent 0 40px,rgba(255,255,255,.32) 40px 52px,transparent 52px 130px) 40px 48%/100% 1px no-repeat,repeating-linear-gradient(90deg,transparent 0 100px,rgba(255,255,255,.28) 100px 130px,transparent 130px 250px) 90px 74%/100% 1px no-repeat; }
+.fs::after { content:''; position:absolute; left:70%; width:20%; top:0; bottom:0; opacity:.9; background:repeating-linear-gradient(180deg,transparent 0 9px,rgba(255,255,255,.85) 9px 10px),repeating-linear-gradient(180deg,transparent 0 14px,rgba(255,252,240,.8) 14px 15px) 0 4px/70% 100% no-repeat; -webkit-mask-image:radial-gradient(ellipse 50% 100% at 50% 0,#000 0%,rgba(0,0,0,.6) 45%,transparent 80%); mask-image:radial-gradient(ellipse 50% 100% at 50% 0,#000 0%,rgba(0,0,0,.6) 45%,transparent 80%); }
+.fb { left:34%; width:calc(46*var(--u)); height:calc(42*var(--u)); bottom:calc(var(--sh) - 60*var(--u)); background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath fill='%23fff' d='M20 2V24H6z'/%3E%3Cpath fill='%23f6f3e2' d='M22 7V24H34z'/%3E%3Cpath fill='%2335506b' d='M4 26H36L32 32H8z'/%3E%3C/svg%3E") center/contain no-repeat; transform:scaleX(-1) rotate(1deg); }
+.fw { width:calc(34*var(--u)); height:calc(15*var(--u)); background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 10'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M1 8Q6 0 11 6Q16 0 21 8'/%3E%3C/svg%3E") center/contain no-repeat; }
+.fw1 { top:6%; left:62%; }
+.fw2 { top:12%; left:14%; width:calc(24*var(--u)); height:calc(11*var(--u)); opacity:.7; }
+.fv { left:2%; top:7%; width:62%; height:2px; transform:rotate(-6deg); transform-origin:0 0; opacity:.8; background:linear-gradient(90deg,transparent,rgba(255,255,255,.85) 25%,rgba(255,255,255,.5) 70%,transparent); }
+.fk { --d:radial-gradient(circle,#fff 0 1.5px,transparent 2.2px); left:0; right:0; bottom:0; height:var(--sh); opacity:.75; background:var(--d) 10% 28%/6px 6px no-repeat,var(--d) 34% 64%/6px 6px no-repeat,var(--d) 58% 38%/6px 6px no-repeat,var(--d) 83% 72%/6px 6px no-repeat,var(--d) 94% 24%/6px 6px no-repeat,var(--d) 22% 48%/6px 6px no-repeat,var(--d) 46% 20%/6px 6px no-repeat,var(--d) 69% 58%/6px 6px no-repeat,var(--d) 76% 18%/6px 6px no-repeat,var(--d) 4% 70%/6px 6px no-repeat; }
+
+/* 엽서 패널 : 글이 놓이는 자리 바로 뒤, 흰 반투명 (글자색은 어두운 색 권장) */
+.pf { position:absolute; left:max(calc(12*var(--u)),calc(var(--padx) - 36*var(--u))); right:max(calc(12*var(--u)),calc(var(--padx) - 36*var(--u))); top:max(calc(12*var(--u)),calc(var(--pady) - 64*var(--u))); bottom:max(calc(12*var(--u)),calc(var(--pady) - 64*var(--u))); box-sizing:border-box; border:1px solid rgba(255,255,255,.75); border-radius:calc(4*var(--u)); background:linear-gradient(180deg,rgba(255,255,255,.36),rgba(255,255,255,.26)); box-shadow:0 calc(6*var(--u)) calc(24*var(--u)) rgba(60,110,170,.2); }
+.pf>i, .pf>div, .pf>span { position:absolute; display:block; }
+.st { right:calc(22*var(--u)); top:calc(-34*var(--u)); width:calc(68*var(--u)); height:calc(86*var(--u)); background:#fff; outline:calc(5*var(--u)) dotted #fff; transform:rotate(5deg); box-shadow:0 calc(6*var(--u)) calc(16*var(--u)) rgba(0,30,70,.4); }
+.st::before { content:''; position:absolute; left:calc(5*var(--u)); right:calc(5*var(--u)); top:calc(5*var(--u)); bottom:calc(5*var(--u)); border:1px solid rgba(70,90,120,.6); }
+.st b { position:absolute; left:50%; top:calc(15*var(--u)); width:calc(22*var(--u)); height:calc(22*var(--u)); margin-left:calc(-11*var(--u)); border-radius:50%; background:#fbbf24; }
+.st span { position:absolute; left:calc(9*var(--u)); right:calc(9*var(--u)); top:calc(50*var(--u)); padding-top:calc(7*var(--u)); border-top:1px solid #1b3a63; text-align:center; white-space:nowrap; font:700 calc(6.6*var(--u))/1 Georgia,serif; letter-spacing:.05em; color:#1b3a63; }
+.st em { position:absolute; left:0; right:0; top:calc(70*var(--u)); text-align:center; white-space:nowrap; font:normal 600 calc(5.6*var(--u))/1 Georgia,serif; letter-spacing:.1em; color:#51698a; }
+.qt { left:calc(24*var(--u)); right:calc(96*var(--u)); top:calc(20*var(--u)); font:italic 500 calc(12.5*var(--u))/1.45 Georgia,serif; letter-spacing:.02em; color:#2f4466; }
+.bt { left:0; right:0; bottom:0; height:calc(44*var(--u)); background:rgba(255,255,255,.2); border-top:1px solid rgba(255,255,255,.65); border-radius:0 0 calc(4*var(--u)) calc(4*var(--u)); }
+.fo { left:calc(24*var(--u)); right:calc(24*var(--u)); bottom:calc(15*var(--u)); font:600 calc(13*var(--u))/1 ui-monospace,Menlo,Consolas,monospace; letter-spacing:.12em; color:#3f5f95; text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+</style>
+
+<i class="fg"></i>
+<i class="fc fc1"></i><i class="fc fc2"></i><i class="fc fc3"></i><i class="fc fc4"></i>
+<i class="fh"></i><i class="fs"></i><i class="fb"></i>
+<i class="fw fw1"></i><i class="fw fw2"></i><i class="fv"></i><i class="fk"></i>
+
+<div class="pf">
+<div class="st"><b></b><span>MARSEILLE</span><em>· FRANCE ·</em></div>
+<div class="qt">You're a woman walking under the sun in Marseille.</div>
+<i class="bt"></i>
+<div class="fo">43°17′N · 5°22′E · Marseille</div>
 </div>`
 };
-const BGFG = { paddock: '#f2f2f2' };
+const BGFG = { paddock: '#f2f2f2', marseille: '#26314a' };
 /* 새 예시는 장식이 바깥 여백에 있어서, 누르면 여백을 카드 가로 길이에 맞춰 넓혀 줘요 */
-const BGPAD = { paddock: [98, 132] };
+const BGPAD = { paddock: [98, 132], marseille: [86, 120] };
 const fire = e => e.dispatchEvent(new Event('input', { bubbles: true }));
 $('bgcode').addEventListener('input', () => render());
 document.querySelectorAll('[data-bgp]').forEach(b => {
@@ -1737,9 +1784,19 @@ function startBDrag(e, k) {
   e.preventDefault();
 }
 const FONT_CSS = ['https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap'];
+// 구글 폰트가 막히거나 느려도 끝없이 기다리지 않게 시간 제한을 둬요
+function fetchT(u, ms) {
+  ms = ms || 5000;
+  const ac = window.AbortController ? new AbortController() : null;
+  const t = setTimeout(() => { if (ac) ac.abort(); }, ms);
+  return Promise.race([
+    fetch(u, ac ? { signal: ac.signal } : undefined),
+    new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms + 200))
+  ]).finally(() => clearTimeout(t));
+}
 const fontData = new Map(), fontSheet = new Map();
 function toData(u) {
-  if (!fontData.has(u)) fontData.set(u, fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+  if (!fontData.has(u)) fontData.set(u, fetchT(u).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
     .then(b => new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = no; f.readAsDataURL(b); }))
     .catch(e => { fontData.delete(u); throw e; }));
   return fontData.get(u);
@@ -1761,7 +1818,7 @@ async function fontCSS(root) {
   let out = (document.getElementById('pdfont') || {}).textContent || '';
   for (const u of FONT_CSS) {
     try {
-      if (!fontSheet.has(u)) fontSheet.set(u, fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).catch(e => { fontSheet.delete(u); throw e; }));
+      if (!fontSheet.has(u)) fontSheet.set(u, fetchT(u).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).catch(e => { fontSheet.delete(u); throw e; }));
       const css = await fontSheet.get(u);
       for (const b of css.match(/@font-face\s*{[^}]*}/g) || []) {
         const w = (b.match(/font-weight:\s*(\d+)/) || [])[1];
@@ -1811,7 +1868,8 @@ async function rasterSvgBg(root) {
 async function makeImg(fmt) {
   if (sel >= 0 || bsel >= 0) { sel = -1; bsel = -1; render(); }
   const o = { pixelRatio: 2, cacheBust: true, backgroundColor: $('cbg').value };
-  try { o.fontEmbedCSS = await fontCSS(card); } catch (e) { o.skipFonts = true; }
+  try { o.fontEmbedCSS = await Promise.race([fontCSS(card), new Promise((_, no) => setTimeout(() => no(new Error('font')), 8000))]); }
+  catch (e) { o.skipFonts = true; o.fontEmbedCSS = (document.getElementById('pdfont') || {}).textContent || ''; }
   if (svgPngWait.length) { await Promise.all(svgPngWait.splice(0)); }
   let restore = () => {};
   try { restore = await rasterSvgBg(card); } catch (e) {}
@@ -1829,22 +1887,87 @@ function nextName() {
   try { localStorage.setItem('excerpt-seq', JSON.stringify({ d: ds, n })); } catch (e) {}
   return ds + '_' + n;
 }
+/* ───── 저장 · 복사 ───── */
+const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const TIMEOUT_MSG = '저장이 너무 오래 걸려요. 인터넷 연결이나 광고 차단 앱을 확인하고 다시 눌러 주세요.';
+function makeImgT(fmt, ms) {
+  let tm;
+  return Promise.race([
+    makeImg(fmt),
+    new Promise((_, no) => { tm = setTimeout(() => no(new Error('TIMEOUT')), ms || 20000); })
+  ]).finally(() => clearTimeout(tm));
+}
+function nowBusy(b, txt) { const t0 = b.textContent; b.disabled = true; b.textContent = txt; return () => { b.textContent = t0; b.disabled = false; }; }
+(function () {
+  const st = document.createElement('style');
+  st.textContent = '.rs-bg{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px}'
+    + '.rs-box{background:#fff;border-radius:18px;padding:22px 20px 18px;width:min(500px,100%);max-height:100%;overflow:auto;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25)}'
+    + '.rs-box h3{margin:0 0 14px;font-size:15px;font-weight:600;color:#111}'
+    + '.rs-box img{display:block;max-width:100%;max-height:52vh;margin:0 auto 14px;border:1px solid #e3e3e3;border-radius:8px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}'
+    + '.rs-row{display:flex;gap:8px;justify-content:center}'
+    + '.rs-row button{height:40px;padding:0 20px;border-radius:9px;border:1px solid #d6d6d6;background:#fff;color:#111;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}'
+    + '.rs-row button.pri{background:#1a1a1a;border-color:#1a1a1a;color:#fff}'
+    + '.rs-box p{margin:12px 0 0;font-size:12px;line-height:1.6;color:#888}';
+  document.head.appendChild(st);
+})();
+// 이미지가 만들어졌어요 창 — 아이폰 저장 / 복사가 안 되는 기기에서 써요
+async function showResult(url, name, kind) {
+  const blob = await (await fetch(url)).blob();
+  const burl = URL.createObjectURL(blob);
+  const file = new File([blob], name, { type: blob.type || 'image/png' });
+  const bg = document.createElement('div'); bg.className = 'rs-bg';
+  const box = document.createElement('div'); box.className = 'rs-box';
+  const canShare = !!(navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share);
+  const hint = kind === 'copy'
+    ? '이미지를 길게 눌러 \'이미지 복사\'를 선택하세요.'
+    : IS_IOS ? '버튼이 안 되면 이미지를 길게 눌러 \'사진에 추가\'를 선택하세요.' : '버튼이 안 되면 이미지를 길게 눌러 \'이미지 다운로드\'를 선택하세요.';
+  const priLabel = kind === 'copy' ? '공유하기' : (IS_IOS ? '사진에 저장' : '저장');
+  box.innerHTML = '<h3>이미지가 만들어졌어요</h3><img alt=""><div class="rs-row"><button type="button" class="cl">닫기</button><button type="button" class="pri">' + priLabel + '</button></div><p></p>';
+  box.querySelector('img').src = burl;
+  box.querySelector('p').textContent = hint;
+  const close = () => { bg.remove(); setTimeout(() => URL.revokeObjectURL(burl), 1000); };
+  box.querySelector('.cl').onclick = close;
+  bg.onclick = e => { if (e.target === bg) close(); };
+  box.querySelector('.pri').onclick = async () => {
+    if (canShare) {
+      try { await navigator.share({ files: [file] }); close(); return; }
+      catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    if (kind !== 'copy' && !IS_IOS) { const a = document.createElement('a'); a.download = name; a.href = burl; a.click(); return; }
+    box.querySelector('p').textContent = hint; // 공유가 안 되는 기기: 길게 누르기 안내
+  };
+  bg.appendChild(box); document.body.appendChild(bg);
+}
 async function exportImg(fmt) {
+  const b = $('png'), done = nowBusy(b, '저장 중…');
   try {
-    const url = await makeImg(fmt);
-    const a = document.createElement('a'); a.download = nextName() + '.' + fmt; a.href = url; a.click();
-  } catch (err) { alert('이미지를 저장하지 못했어요: ' + err.message); }
+    const url = await makeImgT(fmt);
+    const name = nextName() + '.' + fmt;
+    if (IS_IOS) await showResult(url, name, 'save');
+    else { const a = document.createElement('a'); a.download = name; a.href = url; document.body.appendChild(a); a.click(); a.remove(); }
+  } catch (err) {
+    alert(err && err.message === 'TIMEOUT' ? TIMEOUT_MSG : '이미지를 저장하지 못했어요: ' + (err && err.message || err));
+  } finally { done(); }
 }
 $('png').onclick = () => exportImg('png');
 $('cpy').onclick = async () => {
-  const b = $('cpy'), t0 = '복사';
-  if (!navigator.clipboard || !window.ClipboardItem) { alert('이 브라우저에서는 이미지 복사를 지원하지 않아요. 저장 버튼을 써 주세요.'); return; }
-  b.disabled = true; b.textContent = '복사 중…';
+  const b = $('cpy'), t0 = '복사', done = nowBusy(b, '복사 중…');
+  let url = null;
   try {
-    await navigator.clipboard.write([new ClipboardItem({ 'image/png': makeImg('png').then(u => fetch(u)).then(r => r.blob()) })]);
-    b.textContent = '복사됨 ✓';
-  } catch (err) { b.textContent = t0; alert('이미지를 복사하지 못했어요: ' + err.message); }
-  setTimeout(() => { b.textContent = t0; b.disabled = false; }, 1600);
+    const ok = !!(navigator.clipboard && navigator.clipboard.write && window.ClipboardItem && window.isSecureContext);
+    if (ok) {
+      try {
+        const pr = makeImgT('png').then(u => { url = u; return fetch(u); }).then(r => r.blob());
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': pr })]);
+        b.textContent = '복사됨 ✓'; setTimeout(() => { b.textContent = t0; b.disabled = false; }, 1600); return;
+      } catch (e) { if (e && e.message === 'TIMEOUT') throw e; /* 복사가 막힌 기기 → 아래 창으로 */ }
+    }
+    if (!url) url = await makeImgT('png');
+    await showResult(url, nextName() + '.png', 'copy');
+  } catch (err) {
+    alert(err && err.message === 'TIMEOUT' ? TIMEOUT_MSG : '이미지를 만들지 못했어요: ' + (err && err.message || err));
+  }
+  b.textContent = t0; b.disabled = false;
 };
 $('bgfile').onchange = e => {
   const f = e.target.files[0]; if (!f) return;
