@@ -2436,5 +2436,41 @@ gpSync();
   addEventListener('touchmove',function(){moved=true;},{passive:true});
 })();
 </script>
+<style id="mfix">
+/* ▼ 모바일: 화면 틀을 고정하고 입력 영역 안에서만 스크롤 (키보드가 떠도 화면이 안 튐) */
+@media(max-width:860px){
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+  body{position:fixed;left:0;right:0;top:0;height:var(--vvh,100dvh);padding-bottom:0!important}
+  .app{display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden}
+  .app .view{position:relative;top:auto;flex:none}
+  .app>.panel:first-child{flex:1 1 auto;min-height:0;height:auto;overflow-y:auto;
+    -webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:130px}
+  body.kb>.bar.dock{display:none!important}
+  body.kb .app>.panel:first-child{padding-bottom:40px}
+}
+</style>
+<script>
+(function(){
+  var v=window.visualViewport,b=document.body,r=document.documentElement;
+  if(!v)return;
+  var mq=matchMedia('(max-width:860px)'),raf=0;
+  function sync(){
+    raf=0;
+    if(!mq.matches){r.style.removeProperty('--vvh');b.style.transform='';b.classList.remove('kb');return;}
+    r.style.setProperty('--vvh',v.height+'px');
+    b.style.transform='translateY('+v.offsetTop+'px)';
+    b.classList.toggle('kb',window.innerHeight-v.height>120);
+    if(scrollY||scrollX)scrollTo(0,0);
+  }
+  function q(){if(!raf)raf=requestAnimationFrame(sync);}
+  v.addEventListener('resize',q);
+  v.addEventListener('scroll',q);
+  addEventListener('scroll',q,{passive:true});
+  addEventListener('orientationchange',function(){setTimeout(sync,300);});
+  document.addEventListener('focusin',function(){setTimeout(sync,50);setTimeout(sync,300);});
+  document.addEventListener('focusout',function(){setTimeout(sync,100);setTimeout(sync,400);});
+  sync();
+})();
+</script>
 </body>
 </html>
