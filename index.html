@@ -1519,7 +1519,10 @@ const chatTop = () => {
 const CHAT_SAMPLE = '--12월 19일 토요일--\n[s] 유연 님이 채팅방에 초대했습니다.\n[1] 일단 아무말.\n[2] 여기에 외국어 원문 적고\n[-] 번역은 여따 하믄 댐.\n[1] ==형광펜==도 됨 신기하네';
 let MODE = 'normal';
 const MT = { normal: '', chat: CHAT_SAMPLE };
-function saveModes() { try { const t = Object.assign({}, MT); t[MODE] = src.value; localStorage.setItem('excerpt-modes', JSON.stringify({ mode: MODE, t })); } catch (e) {} }
+/* 본문 크기는 모드마다 따로 (채팅 모드 기본 15) */
+const SZ = { normal: '16', chat: '15' };
+const setSize = v => { $('size').value = v; $('n_size').value = v; };
+function saveModes() { try { const t = Object.assign({}, MT); t[MODE] = src.value; SZ[MODE] = $('n_size').value; localStorage.setItem('excerpt-modes', JSON.stringify({ mode: MODE, t, sz: SZ })); } catch (e) {} }
 function applyMode() {
   document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === MODE));
   $('msec').hidden = $('mdsec').hidden = $('chatbar').hidden = MODE !== 'chat';
@@ -1527,7 +1530,7 @@ function applyMode() {
 }
 function setMode(m) {
   if (m === MODE) return;
-  MT[MODE] = src.value; MODE = m; src.value = MT[m];
+  MT[MODE] = src.value; SZ[MODE] = $('n_size').value; MODE = m; src.value = MT[m]; setSize(SZ[m]);
   applyMode(); render();
 }
 function modeInit() {
@@ -1537,6 +1540,12 @@ function modeInit() {
     const o = MODE === 'chat' ? 'normal' : 'chat';
     if (typeof d.t[o] === 'string') MT[o] = d.t[o];
   }
+  if (d && d.sz) Object.assign(SZ, d.sz);
+  else {   // 예전 저장값: 16(이전 기본값) 그대로였다면 채팅은 15로
+    const cur = $('n_size').value;
+    SZ.normal = cur; SZ.chat = cur === '16' ? '15' : cur;
+  }
+  setSize(SZ[MODE]);
   applyMode();
 }
 document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
@@ -2339,7 +2348,7 @@ $('ldel').onclick = () => { if (sel < 0) return; layers.splice(sel, 1); sel = -1
 /* 항목마다 ↺ 기본값 복원 버튼 (값이 바뀐 항목은 진하게 보여요) */
 var RS = [];
 (() => {
-  const defOf = e => e.type === 'checkbox' ? e.defaultChecked : e.tagName === 'SELECT' ? String(((e.querySelector('option[selected]') || e.options[0]) || {}).value || '') : String(e.defaultValue || '');
+  const defOf = e => MODE === 'chat' && /^(n_)?size$/.test(e.id) ? '15' : e.type === 'checkbox' ? e.defaultChecked : e.tagName === 'SELECT' ? String(((e.querySelector('option[selected]') || e.options[0]) || {}).value || '') : String(e.defaultValue || '');
   const baseId = id => id.startsWith('n_') ? id.slice(2) : id;
   const ids = new Set(IDS), rows = new Set();
   const ok = e => ids.has(baseId(e.id)) && e.type !== 'file';
