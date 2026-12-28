@@ -818,6 +818,7 @@ details.sec>summary::after{margin-left:auto;border-color:#000}
       <div class="row s"><span>말풍선 장식</span><select id="mdec"><option value="">없음</option><option value="yl">RIPPER</option><option value="cy">ZENO</option><option value="yj">LUCKY</option><option value="hy">KAEL</option><option value="yw">VEX</option><option value="fox">INT</option><option value="img">내 그림</option></select></div>
       <div class="row s"><span>장식 위치</span><select id="mdecw"><option value="all">모두</option><option value="last">마지막만</option></select></div>
       <div class="row s"><span>장식 크기</span><input type="range" id="mdecs" min="16" max="90" value="30"></div>
+      <div class="chk"><label><input type="checkbox" id="mdph" checked> 사진에도 장식</label></div>
       <div class="bar"><label class="btn g">장식 그림 넣기<input type="file" id="mdecfile" accept="image/*" hidden></label></div>
     </div></details>
     <details class="sec"><summary>색상 · 효과</summary><div class="secb">
@@ -1362,9 +1363,9 @@ const MP = MPD.map(([name, align, bg, fg]) => Object.assign({ name, align, bg, f
 try { const d = JSON.parse(localStorage.getItem('excerpt-msgr') || 'null'); if (Array.isArray(d)) d.slice(0, 6).forEach((x, i) => Object.assign(MP[i], x)); } catch (e) {}
 const mpSave = () => { try { localStorage.setItem('excerpt-msgr', JSON.stringify(MP)); } catch (e) {} };
 const MPF = { mpn: 'name', mpa: 'align', mpb: 'bg', mpt: 'fg', mshape: 'shape', mavs: 'avs', mini: 'ini', mavb: 'avb', mavf: 'avf', mdec: 'dec', mdecw: 'decw', mdecs: 'decs' };
-function mpFill() { const p = MP[+$('mp').value]; Object.entries(MPF).forEach(([id, k]) => $(id).value = p[k]); $('mps').checked = p.show; $('mns').checked = !p.nmoff; $('mpd').hidden = !p.av; $('mpe').hidden = !p.av; $('mp2').value = $('mp').value; document.querySelectorAll('#mdsec input[type=color]').forEach(c => { if (c._hx) c._hx.value = c.value; }); }
-function mpGet(e) { const p = MP[+$('mp').value], k = MPF[e.target.id]; if (k) p[k] = e.target.value; else if (e.target.id === 'mns') p.nmoff = !$('mns').checked; else p.show = $('mps').checked; mpSave(); render(); }
-[...Object.keys(MPF), 'mps', 'mns'].forEach(id => { $(id).addEventListener('input', mpGet); $(id).addEventListener('change', mpGet); });
+function mpFill() { const p = MP[+$('mp').value]; Object.entries(MPF).forEach(([id, k]) => $(id).value = p[k]); $('mps').checked = p.show; $('mns').checked = !p.nmoff; $('mdph').checked = !p.phoff; $('mpd').hidden = !p.av; $('mpe').hidden = !p.av; $('mp2').value = $('mp').value; document.querySelectorAll('#mdsec input[type=color]').forEach(c => { if (c._hx) c._hx.value = c.value; }); }
+function mpGet(e) { const p = MP[+$('mp').value], k = MPF[e.target.id]; if (k) p[k] = e.target.value; else if (e.target.id === 'mns') p.nmoff = !$('mns').checked; else if (e.target.id === 'mdph') p.phoff = !$('mdph').checked; else p.show = $('mps').checked; mpSave(); render(); }
+[...Object.keys(MPF), 'mps', 'mns', 'mdph'].forEach(id => { $(id).addEventListener('input', mpGet); $(id).addEventListener('change', mpGet); });
 $('mp').onchange = () => { mpFill(); render(); };
 $('mp2').onchange = () => { $('mp').value = $('mp2').value; mpFill(); render(); };
 /* 방 설정 · 보낸 사진 */
@@ -1421,7 +1422,7 @@ document.addEventListener('pointerdown', e => { if ($('mdlg').open && !e.target.
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('mdlg').close(); });
 document.addEventListener('scroll', () => { if ($('mdlg').open && Math.abs($('mdlgopen').getBoundingClientRect().top - mdlgY) > 4) $('mdlg').close(); }, true);
 window.addEventListener('resize', () => $('mdlg').close());
-$('mdecoff').onclick = () => { MP.forEach((p, i) => { const [, , bg, fg] = MPD[i], { shape, avs, avb, avf, dec, decw, decs } = MPX; Object.assign(p, { bg, fg, shape, avs, avb, avf, dec, decw, decs }); }); mpSave(); mpFill(); render(); };
+$('mdecoff').onclick = () => { MP.forEach((p, i) => { const [, , bg, fg] = MPD[i], { shape, avs, avb, avf, dec, decw, decs } = MPX; delete p.phoff; Object.assign(p, { bg, fg, shape, avs, avb, avf, dec, decw, decs }); }); mpSave(); mpFill(); render(); };
 /* 프로필 사진 편집: 끌어서 위치, 슬라이더로 확대 */
 const AVD = document.createElement('dialog'); AVD.id = 'avdlg'; AVD.setAttribute('aria-label', '프로필 사진 편집');
 AVD.innerHTML = '<canvas width="512" height="512"></canvas><input type="range" min="1" max="4" step="0.01" aria-label="확대"><p>끌어서 위치 조절</p><div><button type="button" class="g">취소</button><button type="button">적용</button></div>';
@@ -1474,7 +1475,7 @@ const msgGroup = (pi, items) => {
     const tm = t.match(TIME_RE); if (tm) { t = t.slice(0, tm.index); time = tm[1]; unread = tm[2] || ''; }
     const ph = t.trim().match(/^\[사진(\d+)\]$/), img = ph && PH[ph[1]];
     const inner = (it.re !== null ? `<div class="qt">${inl(it.re)}</div>` : '') + (img ? `<img src="${img}" alt="">` : inl(t)) + (it.tr !== null ? `<div class="tr">${inl(it.tr)}</div>` : '');
-    const dec = art && (p.decw === 'all' || i === items.length - 1) ? `<span class="dec" style="width:${+p.decs}px">${art}</span>` : '';
+    const dec = art && !(img && p.phoff) && (p.decw === 'all' || i === items.length - 1) ? `<span class="dec" style="width:${+p.decs}px">${art}</span>` : '';
     const dec0 = !!dec;
     return `<div class="bw${i ? '' : ' first'}"><div class="bb${p.shape === 'tail' ? ' tail' : ''}${img ? ' ph' : ''}${dec0 && p.dec === 'yw' ? ' inpad' : ''}" style="background:${p.bg};color:${p.fg}">${inner}</div>${dec}</div>`
       + (it.rc !== null ? `<div class="rc">${inl(it.rc)}</div>` : '')
