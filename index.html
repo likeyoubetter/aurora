@@ -982,6 +982,8 @@ details.sec>summary::after{margin-left:auto;border-color:#000}
 /* 크레딧 위치: 카드 맨 아래 (여백 위 고정) */
 .card.crpin{padding-top:calc(var(--pady) + var(--ptx, 0px));padding-bottom:calc(var(--pady) + var(--csz) * var(--lh) + var(--gap))}
 .card.crpin .t.cr{position:absolute;left:var(--padx);bottom:var(--pady);margin:0;width:calc((var(--cw) - 2 * var(--padx)) / var(--sx))}
+/* 채팅 모드에서만 크레딧을 더 아래로 (24px 숫자를 키우면 더 내려가요) */
+.card.chatm.crpin .t.cr{bottom:max(4px, calc(var(--pady) - 24px))}
 
 /* 모바일 툴바: 아이콘 한 줄 + 색(H·A·강조선) 한 줄 = 2줄 (앞선 규칙들을 !important 로 정리) */
 @media(pointer:coarse){
@@ -1606,7 +1608,8 @@ function render0() {
   st.setProperty('--va', $('va').value === 'center' ? 'safe center' : $('va').value);
   st.setProperty('--iar', $('iar').value);
   st.aspectRatio = $('ratio').value; $('ratio').dataset.p = $('ratio').value;
-  card.classList.toggle('ind', $('ind').checked); 
+  card.classList.toggle('ind', $('ind').checked);
+  card.classList.toggle('chatm', MODE === 'chat'); 
   let h = chatTop(), cg = null;
   const flush = () => { if (cg) h += msgGroup(cg.pi, cg.items); cg = null; };
   const ALL = balanceLines(src.value.split('\n')), RAW = src.value.split('\n'), PG = [[]];
