@@ -17,11 +17,46 @@
 .cm .bx{min-width:0;max-width:65%;display:flex;flex-direction:column;align-items:flex-start}
 .cm.r .bx{align-items:flex-end}
 .cm .nm{font-size:max(12px,.74em);font-weight:600;opacity:.75;line-height:1.4;margin-bottom:6px;white-space:nowrap}
-.cm .bb{padding:.65em .88em;border-radius:14px;border:1px solid rgba(0,0,0,.06);line-height:1.32;text-align:left;white-space:pre-wrap;word-break:var(--wb);overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}
+.cm .bb{padding:.65em .88em;border-radius:14px;border:1px solid rgba(0,0,0,.06);line-height:calc(var(--lh) - .08);text-align:left;white-space:pre-wrap;word-break:var(--wb);overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}
 .cm .bb .tr{font-size:.8em;opacity:.6;margin-top:.28em}
 .cp{display:flex;justify-content:center;margin:0 0 max(8px,calc(var(--gap) * .6));break-inside:avoid}
 .cp span{background:rgba(0,0,0,.13);color:#fff;font-size:max(11px,.78em);line-height:1.3;padding:.32em .95em;border-radius:999px;text-align:center}
 .cp.d span{background:rgba(0,0,0,.16)}
+/* 채팅 꾸미기 */
+.cm .bx.hasdec{padding-right:1.7em}
+.cm.r .bx.hasdec{padding-right:0;padding-left:1.7em}
+.cm .bw{position:relative;max-width:100%;display:flex;margin-bottom:.3em}
+.cm .bw:last-child{margin-bottom:0}
+.cm .bw .bb{min-width:0}
+.cm .dec{position:absolute;bottom:-.45em;left:100%;margin-left:-9px;line-height:0;pointer-events:none;z-index:1}
+.cm .dec svg,.cm .dec img{width:100%;height:auto;display:block;overflow:visible}
+.cm.r .dec{left:auto;right:100%;margin:0 -9px 0 0;transform:scaleX(-1)}
+.cm .av.sq{border-radius:12px}
+.cm .bb.tail{border-radius:13px;border-color:transparent}
+.cm:not(.r) .bw.first .bb.tail{border-top-left-radius:3px}
+.cm.r .bw.first .bb.tail{border-top-right-radius:3px}
+.cm .tm{display:flex;gap:6px;font-size:max(10px,.66em);line-height:1.3;margin:.1em 0 .5em}
+.cm .tm i{font-style:normal;opacity:.5}
+.cm .tm b{color:#d9a400}
+.cm .tm:last-child{margin-bottom:0}
+.cm .bb.ph{padding:0;overflow:hidden;background:none!important}
+.cm .bb.ph img{display:block;width:100%;max-width:14em;height:auto}
+.cm .bb .qt{font-size:.8em;opacity:.6;border-bottom:1px solid currentColor;padding-bottom:.35em;margin-bottom:.4em}
+.cm .rc{align-self:flex-start;background:#fff;color:#333;border:1px solid rgba(0,0,0,.1);border-radius:999px;font-size:max(11px,.72em);line-height:1.2;padding:.25em .65em;margin:-.3em 0 .5em .7em;position:relative;z-index:2;white-space:nowrap}
+.cm.r .rc{align-self:flex-end;margin:-.3em .7em .5em 0}
+.ctop{display:flex;align-items:center;gap:.8em;padding:0 0 .8em;margin:0 0 1em;border-bottom:1px solid rgba(128,128,128,.25);column-span:all;font-size:var(--size)}
+.ctop svg{flex:none;width:1.25em;height:1.25em;opacity:.65}
+.ctop .rn{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}
+.ctop .rn small{font-weight:400;opacity:.45;margin-left:.45em}
+.cm .bb.inpad{padding-right:1.9em;padding-bottom:.85em}
+#mdlg .pregrp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}
+#mdec + .sgc{display:grid!important;grid-template-columns:repeat(3,1fr)}
+#mdec + .sgc button:first-child,#mdec + .sgc button:last-child{grid-column:1/-1}
+#mdlg .pregh{font-size:12px;font-weight:700;letter-spacing:.04em;opacity:.55;margin:12px 0 0}
+#mdlg{position:fixed;z-index:1000;margin:0;width:min(300px,calc(100vw - 16px));box-sizing:border-box;border:1px solid #e4e4e7;border-radius:12px;padding:2px 12px 12px;background:#fff;color:#1c1b22;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+#mdlg .pregrp button{height:34px;padding:0 6px;border:1px solid #d4d4d8;border-radius:8px;background:#fff;color:#1c1b22;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px}
+#mdlg .pregrp button:hover{background:#f4f4f5;border-color:#a1a1aa}
+#mdlg .pregrp button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--dot);border:1px solid rgba(0,0,0,.12)}
 /* 일반 / 채팅 전환 */
 #msec[hidden]/* 복사 버튼 테두리 */
 .view .bar #cpy.g{border:1.5px solid #000!important;color:var(--ink)}
@@ -724,7 +759,7 @@ details.sec>summary::after{margin-left:auto;border-color:#000}
       <div class="tbr"><span class="cap">형광</span><div class="bar"><button class="g hc sw" data-t="h1" title="형광 1"><i class="dot" data-pk="h1"></i></button><button class="g hc sw" data-t="h2" title="형광 2"><i class="dot" data-pk="h2"></i></button><button class="g hc sw" data-t="h3" title="형광 3"><i class="dot" data-pk="h3"></i></button></div></div>
       <div class="tbr"><span class="cap">강조</span><div class="bar"><span class="gp" data-g="h"><button type="button" class="g chip" data-ap="h" aria-label="형광" title="형광"><i class="lt">H</i></button><button type="button" class="g nsw" data-s="h1"><i class="dot"></i></button><button type="button" class="g nsw" data-s="h2"><i class="dot"></i></button><button type="button" class="g nsw" data-s="h3"><i class="dot"></i></button></span><span class="gp" data-g="c"><button type="button" class="g chip" data-ap="c" aria-label="글자색" title="글자색"><i class="lt">A</i></button><button type="button" class="g nsw" data-s="c1"><i class="dot"></i></button><button type="button" class="g nsw" data-s="c2"><i class="dot"></i></button><button type="button" class="g nsw" data-s="c3"><i class="dot"></i></button></span><span class="gp" data-g="u"><button type="button" class="g chip" data-ap="u" aria-label="강조선" title="강조선"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="ub" d="M5 5v14"/><path d="M10 8h9M10 12h9M10 16h6"/></svg></button><button type="button" class="g nsw" data-s="u1"><i class="dot"></i></button><button type="button" class="g nsw" data-s="u2"><i class="dot"></i></button><button type="button" class="g nsw" data-s="u3"><i class="dot"></i></button></span><button type="button" class="g ic more" id="tbm" aria-label="색" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><i class="vs"></i><button class="g ln sw" data-u="1" title="강조선 A"><i class="dot" data-pk="u1"></i></button><button class="g ln sw" data-u="2" title="강조선 B"><i class="dot" data-pk="u2"></i></button><button class="g ln sw" data-u="3" title="강조선 C"><i class="dot" data-pk="u3"></i></button><button class="g ic" data-t="b" aria-label="블러" title="블러"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c2.2-4 5.5-6.5 9-6.5s6.8 2.5 9 6.5c-2.2 4-5.5 6.5-9 6.5S5.2 16 3 12z"/><circle cx="12" cy="12" r="2.8"/><path d="M4 4l16 16"/></svg></button><button class="g ic" id="qtb" aria-label="따옴표" title="“ ”"><svg class="i f" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18v-6c0-3.4 1.8-5.4 4.8-5.8v2.3C8.3 8.8 7.5 9.7 7.4 11H10.6V18zM13.4 18v-6c0-3.4 1.8-5.4 4.8-5.8v2.3c-1.5.3-2.3 1.2-2.4 2.5H19V18z"/></svg></button><button class="g ic" id="cmt" aria-label="주석" title="주석"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14v10H11l-4 3.5v-3.5H5z"/><path d="M8.5 9h7M8.5 12h4.5"/></svg></button><button class="g ic" id="indb" aria-label="들여쓰기" title="첫 줄 들여쓰기"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16M11 10h9M11 14h9M4 18.5h16"/><path d="M4 9.5l3.2 2.5L4 14.5z"/></svg></button></div></div>
     </section>
-    <div class="src-wrap"><div id="ed" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="false" data-ph="여기에 글을 붙여넣으세요."></div><textarea id="src" tabindex="-1" aria-hidden="true"></textarea></div><div class="edft"><button class="g ft" id="hrb" title="구분선"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20"/><circle cx="2" cy="12" r="1.2"/><circle cx="22" cy="12" r="1.2"/></svg><span>구분선</span></button><button class="g ft" id="dtb" title="날짜"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>날짜</span></button><button class="g ft" id="wsb" title="공백 정리"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h7M7 8l3 4-3 4M21 12h-7M17 8l-3 4 3 4"/></svg><span>공백 정리</span></button><button class="g ft" id="qrm" title="따옴표 지우기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9c0-2 1-3 3-3M12 9c0-2 1-3 3-3M5 9h3v4H5zM12 9h3v4h-3zM3 20L21 4"/></svg><span>따옴표 지우기</span></button><button class="g ft dg" id="clr" title="비우기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg><span>비우기</span></button></div></div>
+    <div class="src-wrap"><div id="ed" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="false" data-ph="여기에 글을 붙여넣으세요."></div><textarea id="src" tabindex="-1" aria-hidden="true"></textarea></div><div class="edft"><button class="g ft" id="cutb" type="button" title="여기서 장 나누기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v5h12V3M6 21v-5h12v5M3 12h3M10 12h4M18 12h3"/></svg>분할</button><button class="g ft" id="hrb" title="구분선"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20"/><circle cx="2" cy="12" r="1.2"/><circle cx="22" cy="12" r="1.2"/></svg><span>구분선</span></button><button class="g ft" id="dtb" title="날짜"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>날짜</span></button><button class="g ft" id="wsb" title="공백 정리"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h7M7 8l3 4-3 4M21 12h-7M17 8l-3 4 3 4"/></svg><span>공백 정리</span></button><button class="g ft" id="qrm" title="따옴표 지우기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9c0-2 1-3 3-3M12 9c0-2 1-3 3-3M5 9h3v4H5zM12 9h3v4h-3zM3 20L21 4"/></svg><span>따옴표 지우기</span></button><button class="g ft dg" id="clr" title="비우기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg><span>비우기</span></button></div></div>
 
     
     
@@ -757,14 +792,32 @@ details.sec>summary::after{margin-left:auto;border-color:#000}
     </div></details>
     <details class="sec" id="msec" open hidden><summary>메신저 (채팅)</summary><div class="secb">
       <p class="hint">줄 맨 앞에 <code>[1]</code>~<code>[6]</code>을 쓰면 그 사람의 말풍선이 돼요. 바로 아랫줄 <code>[-]</code>는 말풍선 안 작은 글씨, <code>[s]</code>는 가운데 알림, <code>--…--</code>는 날짜 줄이에요.<br>예) <code>[1] 안녕하세요</code></p>
-      <div class="bar"><button type="button" class="g" id="mdate">날짜</button><button type="button" class="g" id="mnote">알림</button><button type="button" class="g" id="mtr">작은 글씨</button></div>
+      <div class="bar"><button type="button" class="g" id="mdate">날짜</button><button type="button" class="g" id="mnote">알림</button><button type="button" class="g" id="mtr">작은 글씨</button><button type="button" class="g" id="mtime">시간</button><button type="button" class="g" id="mre">답장</button><button type="button" class="g" id="mrc">반응</button><label class="btn g">사진 보내기<input type="file" id="mphfile" accept="image/*" hidden></label></div>
+      <div class="chk"><label><input type="checkbox" id="mtop"> 채팅방 상단바</label></div>
+      <div class="row s"><span>방 이름</span><input type="text" class="tx" id="mroom" value="채팅방"></div>
+      <div class="row s"><span>인원수</span><input type="text" class="tx" id="mcnt" inputmode="numeric"></div>
+      <div class="chk"><label><input type="checkbox" id="mgrp" checked> 연속 말풍선 묶기</label></div>
       <div class="row s"><span>프로필</span><select id="mp"><option value="0">1번</option><option value="1">2번</option><option value="2">3번</option><option value="3">4번</option><option value="4">5번</option><option value="5">6번</option></select></div>
       <div class="row s"><span>이름</span><input type="text" class="tx" id="mpn"></div>
       <div class="row s"><span>정렬 위치</span><select id="mpa"><option value="left">왼쪽</option><option value="right">오른쪽</option></select></div>
-      <div class="row s"><span>말풍선색</span><input type="color" id="mpb" value="#ffffff"></div>
-      <div class="row s"><span>글자색</span><input type="color" id="mpt" value="#1c1b22"></div>
       <div class="chk"><label><input type="checkbox" id="mps" checked> 프로필 사진 표시</label></div>
       <div class="bar addbar"><label class="btn g add"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>프로필 사진 선택<input id="mpfile" type="file" accept="image/*" hidden></label><button type="button" class="g rm" id="mpd" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>빼기</button></div>
+    </div></details>
+    <details class="sec" id="mdsec" hidden><summary>말풍선 꾸미기</summary><div class="secb">
+      <div class="row s"><span>프로필</span><select id="mp2"><option value="0">1번</option><option value="1">2번</option><option value="2">3번</option><option value="3">4번</option><option value="4">5번</option><option value="5">6번</option></select></div>
+      <div class="bar"><button type="button" class="g" id="mdlgopen">디자인 고르기</button><button type="button" class="g" id="mdecoff">꾸미기 초기화</button></div>
+      <dialog id="mdlg" aria-label="말풍선 디자인"><div class="pregh">K2 ESPORTS</div><div class="bar pregrp"><button type="button" class="g" data-pre="yl" style="--dot:#cfdcab">RIPPER</button><button type="button" class="g" data-pre="cy" style="--dot:#efc4d6">ZENO</button><button type="button" class="g" data-pre="yj" style="--dot:#b4d9fb">LUCKY</button></div><div class="pregh">REIGN</div><div class="bar pregrp"><button type="button" class="g" data-pre="hy" style="--dot:#ffe36e">KAEL</button><button type="button" class="g" data-pre="yw" style="--dot:#000">VEX</button><button type="button" class="g" data-pre="fox" style="--dot:#d6c6ee">INT</button></div></dialog>
+      <div class="row s"><span>말풍선색</span><input type="color" id="mpb" value="#ffffff"></div>
+      <div class="row s"><span>글자색</span><input type="color" id="mpt" value="#1c1b22"></div>
+      <div class="row s"><span>말풍선 모양</span><select id="mshape"><option value="round">기본</option><option value="tail">꼬리 모서리</option></select></div>
+      <div class="row s"><span>사진 모양</span><select id="mavs"><option value="circle">원형</option><option value="sq">둥근 사각</option></select></div>
+      <div class="row s"><span>사진 대신 글자</span><input type="text" class="tx" id="mini" maxlength="2"></div>
+      <div class="row s"><span>사진 배경</span><input type="color" id="mavb" value="#d9d9de"></div>
+      <div class="row s"><span>사진 글자색</span><input type="color" id="mavf" value="#ffffff"></div>
+      <div class="row s"><span>말풍선 장식</span><select id="mdec"><option value="">없음</option><option value="yl">RIPPER</option><option value="cy">ZENO</option><option value="yj">LUCKY</option><option value="hy">KAEL</option><option value="yw">VEX</option><option value="fox">INT</option><option value="img">내 그림</option></select></div>
+      <div class="row s"><span>장식 위치</span><select id="mdecw"><option value="all">모두</option><option value="last">마지막만</option></select></div>
+      <div class="row s"><span>장식 크기</span><input type="range" id="mdecs" min="16" max="90" value="30"></div>
+      <div class="bar"><label class="btn g">장식 그림 넣기<input type="file" id="mdecfile" accept="image/*" hidden></label></div>
     </div></details>
     <details class="sec"><summary>색상 · 효과</summary><div class="secb">
     <div class="chk"><label><input type="checkbox" id="sq"> 따옴표 자동 색</label><input type="color" id="qc" value="#8a5a2b" style="width:40px"></div>
@@ -835,6 +888,12 @@ details.sec>summary::after{margin-left:auto;border-color:#000}
   <div class="panel view" id="vw"><button id="pvt" class="g" type="button">↕ 크게</button>
     <div id="stage"><div id="scaler"><div id="card" class="card"></div></div></div>
      <div id="shw" hidden></div>
+    <div id="cutbar" hidden>
+      <button type="button" id="cprev" aria-label="이전 장">‹</button><span id="ccount"></span><button type="button" id="cnext" aria-label="다음 장">›</button>
+      <label id="cimgrow"><input type="checkbox" id="cimgon">사진</label>
+      <button type="button" id="call">전체 저장</button>
+      <input type="hidden" id="cutimg" value="0">
+    </div>
     <div id="ovw" hidden>글이 카드보다 길어서 아래 주석·크레딧과 겹쳐요. 글자 크기를 줄이거나 가로 길이를 늘려 주세요.</div>
     <div class="bar">
       <button id="png">저장</button>
@@ -954,11 +1013,72 @@ details.sec>summary::after{margin-left:auto;border-color:#000}
 .card.crpin.fnpin>.fns{position:absolute;left:var(--padx);bottom:calc(var(--pady) + var(--csz) * var(--lh) + var(--fcg));margin:0;width:calc(var(--cw) - 2 * var(--padx))}
 .card.crpin.fnpin>.fns + .t.cr{margin-top:0}
 </style>
-<div id="ps" hidden><div class="pm">
+<style>
+/* 프리셋 서랍: 프리셋을 작은 글 카드로 늘어놓아요 */
+#ps{padding:0;justify-content:flex-end;align-items:stretch}
+#ps .pm{width:440px;max-width:100%;height:100%;max-height:none;border-radius:20px 0 0 20px;padding:0;overflow:hidden;background:#fff}
+#ps .pm-h{margin:0;padding:18px 18px 10px 22px}
+#ps .pm-h h1{font-size:20px;font-weight:800}
+#ps .pm-s{padding:0 18px 12px}
+#ps .pm-s input{height:42px;border-radius:999px;padding:0 18px}
+#ps .pm-s #pok{height:42px;border-radius:999px;padding:0 18px}
+#ps .pv-side{flex:none;display:flex;gap:6px;overflow-x:auto;padding:0 18px 12px;scrollbar-width:none}
+#ps .pv-side button{flex:none;display:flex;gap:6px;align-items:center;height:32px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#18181b;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+#ps .pv-side button small{color:#a1a1aa}
+#ps .pv-side button.on{background:#000;border-color:#000;color:#fff}
+#ps .pv-side #pnew{border-style:dashed;color:var(--mut)}
+#ps .pv-main{flex:1;min-height:0;display:flex;flex-direction:column;background:#f4f4f5;padding:10px 16px 0}
+#ps .pv-nav{display:flex;align-items:center;gap:6px;min-height:26px;font-size:12px;color:var(--mut)}
+#ps .pv-nav b{margin-right:auto;font-weight:600}
+#ps .pv-nav button{border:0;border-radius:999px;background:#fff;color:#000;font:inherit;font-size:12px;padding:4px 10px;cursor:pointer}
+#ps #pl{flex:1;border:0;padding:6px 2px 16px;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;gap:12px;align-content:start;overflow-y:auto}
+#ps .pe{grid-column:1/-1;padding:60px 0}
+#ps .pr{display:block;position:relative;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px rgba(0,0,0,.05)}
+#ps .pa{display:flex;flex-direction:column;justify-content:center;gap:7px;width:100%;height:124px;padding:14px 16px;border:0;font:inherit;text-align:left;cursor:pointer}
+#ps .pa b{font-size:15px;font-weight:700;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ps .pa i{height:4px;border-radius:2px;opacity:.45}
+#ps .pa i.hi{height:9px;width:55%;opacity:1}
+#ps .pa i.sh{width:75%}
+#ps .bar2{display:flex;align-items:center;gap:2px;padding:4px 4px 4px 6px;border-top:1px solid #ececee}
+#ps .bar2 small{flex:1;min-width:0;font-size:11px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ps .grip{width:24px;height:28px;display:grid;place-items:center;color:#b4b4b9;cursor:grab;touch-action:none;user-select:none}
+#ps .ib{width:28px;height:28px;flex:none;padding:0;border:0;border-radius:50%;background:transparent;color:#a1a1aa;font-size:15px;cursor:pointer}
+#ps .ib:hover{background:var(--fill);color:#000}
+#ps .ib.on{color:#000}
+#ps .menu{position:absolute;left:0;right:0;top:0;height:124px;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:8px;box-sizing:border-box;background:rgba(255,255,255,.96)}
+#ps .menu button,#ps .menu select{min-width:0;border:0;border-radius:8px;background:var(--fill);color:#000;font:inherit;font-size:12px;cursor:pointer}
+#ps .menu select{grid-column:1/-1;padding:0 8px}
+#ps .menu button:hover{background:#000;color:#fff}
+#ps .menu .del{color:#d11}
+#ps .drop-above{box-shadow:-4px 0 0 #000}
+#ps .drop-below{box-shadow:4px 0 0 #000}
+#ps .drop-into{outline:2px solid #000;outline-offset:-2px}
+#ps .pv-foot{border-top:1px solid var(--line);padding:8px 18px calc(10px + env(safe-area-inset-bottom))}
+#ps summary{cursor:pointer;font-size:13px;font-weight:600;padding:4px 0}
+#ps .pm-g{margin:6px 0 0;grid-template-columns:1fr 1fr}
+#ps #rst{margin-top:8px;width:100%}
+@media(max-width:700px){
+  #ps{align-items:flex-end}
+  #ps .pm{width:100%;height:90vh;border-radius:22px 22px 0 0}
+  #ps .pm-s input{font-size:16px}
+}
+</style>
+<style>
+#cutbar{position:sticky;bottom:0;z-index:6;box-shadow:0 2px 8px rgba(0,0,0,.14);flex:none;align-self:center;display:flex;align-items:center;gap:2px;height:32px;margin:4px 0 0;padding:0 3px;background:#fff;border:1px solid var(--line);border-radius:999px;font-size:12px;white-space:nowrap}
+#cutbar[hidden],#cutbar [hidden]{display:none}
+#cutbar button{height:26px;min-width:28px;padding:0 6px;border:0;border-radius:999px;background:transparent;color:#000;font:inherit;cursor:pointer}
+#cutbar button:disabled{opacity:.25}
+#ccount{min-width:40px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+#cimgrow{display:flex;align-items:center;gap:4px;padding:0 8px;border-left:1px solid var(--line);cursor:pointer}
+#cimgrow input{accent-color:#000;margin:0}
+#cutbar #call{margin-left:4px;padding:0 10px;background:var(--fill);font-weight:600}
+</style>
+<div id="ps" hidden><div class="pm" role="dialog" aria-modal="true" aria-label="프리셋 보관함">
   <div class="pm-h"><h1>프리셋</h1><button id="psx" type="button" aria-label="닫기">✕</button></div>
-  <div class="pm-s"><input id="pni" type="text" maxlength="30" placeholder="프리셋 이름" autocomplete="off"><button id="pok" type="button">프리셋 저장</button></div>
-  <div class="pm-t"><b>전체</b><span>눌러서 적용</span></div>
-  <div id="pl"></div>
+  <div class="pm-s"><input id="pni" type="text" maxlength="30" placeholder="프리셋 이름" autocomplete="off"><button id="pok" type="button">저장</button></div>
+  <nav class="pv-side" id="pside" aria-label="보관함 목록"></nav>
+  <div class="pv-main"><div class="pv-nav" id="pnav"></div><div id="pl"></div></div>
+  <details class="pv-foot"><summary>백업 · 불러오기</summary>
   <div class="pm-g">
     <label><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>프리셋 불러오기<input id="pimp1" type="file" accept=".json,application/json" hidden></label>
     <button type="button" id="pexp1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>현재 세팅 내보내기</button>
@@ -966,6 +1086,7 @@ details.sec>summary::after{margin-left:auto;border-color:#000}
     <button type="button" id="pexp2" class="bk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>전체 백업</button>
   </div>
   <button type="button" id="rst">기본값으로 초기화 (글도 비워져요)</button>
+  </details>
 </div></div>
 <div id="pv" hidden><button id="pvx" class="g" style="background:#fff">닫기 ✕</button><div id="pvw"></div></div>
 
@@ -1007,7 +1128,7 @@ const V = {};
 let bgImg = null;
 const HB = { cw:[200,3000], tsz:[8,200], ssz:[8,150], csz:[6,80], bgz:[100,500], bgx:[0,100], bgy:[0,100], bgb:[0,100], bgoo:[0,100], size:[6,200], ls:[-0.5,2], sx:[0.3,3], lh:[0.5,5], gap:[0,200], padx:[0,300], pady:[0,300], tgap:[0,200], shs:[0,30], cgap:[0,200], rad:[0,200] };
 const E = k => $(C.some(c => c[0] === k) ? 'n_' + k : k);
-const IDS = C.map(c => c[0]).concat(['ff','fg','cbg','al','va','iar','ratio','bgoc','ind','hl','hl2','hl3','tc1','tc2','tc3','ttl','sub','hd3','crc','crm','cal','tal','crcc','crmc','cols','fw','tw','sw','wb','ua','ub','uc','sq','qc','sp','pc','sn','nc','shd','shc','bgcode','bgm']);
+const IDS = C.map(c => c[0]).concat(['cutimg','ff','fg','cbg','al','va','iar','ratio','bgoc','ind','hl','hl2','hl3','tc1','tc2','tc3','ttl','sub','hd3','crc','crm','cal','tal','crcc','crmc','cols','fw','tw','sw','wb','ua','ub','uc','sq','qc','sp','pc','sn','nc','shd','shc','bgcode','bgm']);
 const imgs = [];
 const layers = [], bimgs = [];
 let notes = [];
@@ -1227,16 +1348,71 @@ ed.addEventListener('dragstart', e => e.preventDefault());
 document.addEventListener('selectionchange', edSelSync);
 /* 메신저(채팅) 말풍선 프로필 */
 const MPD = [['A','right','#ffe500','#3a1d1d'],['B','left','#ffffff','#1c1b22'],['C','left','#f1f1f4','#1c1b22'],['D','left','#dff5e1','#1c1b22'],['E','left','#fde2ea','#1c1b22'],['F','left','#e3e8fd','#1c1b22']];
-const MP = MPD.map(([name, align, bg, fg]) => ({ name, align, bg, fg, show: true, av: '' }));
+const MPX = { shape: 'round', avs: 'circle', ini: '', avb: '#d9d9de', avf: '#ffffff', dec: '', decw: 'all', decs: 30, decimg: '' };
+const MP = MPD.map(([name, align, bg, fg]) => Object.assign({ name, align, bg, fg, show: true, av: '' }, MPX));
 try { const d = JSON.parse(localStorage.getItem('excerpt-msgr') || 'null'); if (Array.isArray(d)) d.slice(0, 6).forEach((x, i) => Object.assign(MP[i], x)); } catch (e) {}
 const mpSave = () => { try { localStorage.setItem('excerpt-msgr', JSON.stringify(MP)); } catch (e) {} };
-function mpFill() { const p = MP[+$('mp').value]; $('mpn').value = p.name; $('mpa').value = p.align; $('mpb').value = p.bg; $('mpt').value = p.fg; $('mps').checked = p.show; $('mpd').hidden = !p.av; }
-function mpGet() { const p = MP[+$('mp').value]; p.name = $('mpn').value; p.align = $('mpa').value; p.bg = $('mpb').value; p.fg = $('mpt').value; p.show = $('mps').checked; mpSave(); render(); }
-['mpn', 'mpa', 'mpb', 'mpt', 'mps'].forEach(id => { $(id).addEventListener('input', mpGet); $(id).addEventListener('change', mpGet); });
-$('mp').onchange = mpFill;
+const MPF = { mpn: 'name', mpa: 'align', mpb: 'bg', mpt: 'fg', mshape: 'shape', mavs: 'avs', mini: 'ini', mavb: 'avb', mavf: 'avf', mdec: 'dec', mdecw: 'decw', mdecs: 'decs' };
+function mpFill() { const p = MP[+$('mp').value]; Object.entries(MPF).forEach(([id, k]) => $(id).value = p[k]); $('mps').checked = p.show; $('mpd').hidden = !p.av; $('mp2').value = $('mp').value; document.querySelectorAll('#mdsec input[type=color]').forEach(c => { if (c._hx) c._hx.value = c.value; }); }
+function mpGet(e) { const p = MP[+$('mp').value], k = MPF[e.target.id]; if (k) p[k] = e.target.value; else p.show = $('mps').checked; mpSave(); render(); }
+[...Object.keys(MPF), 'mps'].forEach(id => { $(id).addEventListener('input', mpGet); $(id).addEventListener('change', mpGet); });
+$('mp').onchange = () => { mpFill(); render(); };
+$('mp2').onchange = () => { $('mp').value = $('mp2').value; mpFill(); render(); };
+/* 방 설정 · 보낸 사진 */
+const CO = { mtop: false, mroom: '채팅방', mcnt: '', mgrp: true };
+let PH = {};
+try { Object.assign(CO, JSON.parse(localStorage.getItem('excerpt-chat') || '{}')); PH = JSON.parse(localStorage.getItem('excerpt-chatph') || '{}') || {}; } catch (e) {}
+Object.keys(CO).forEach(id => {
+  const el = $(id), chk = el.type === 'checkbox', get = () => { CO[id] = chk ? el.checked : el.value; try { localStorage.setItem('excerpt-chat', JSON.stringify(CO)); } catch (e) {} render(); };
+  if (chk) el.checked = CO[id]; else el.value = CO[id];
+  el.addEventListener('input', get); el.addEventListener('change', get);
+});
 $('mdate').onclick = () => { const d = new Date(); edIns(`--${d.getMonth() + 1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일--\n`); };
 $('mnote').onclick = () => edIns('[s] 알림 내용\n');
 $('mtr').onclick = () => edIns('[-] ');
+$('mtime').onclick = () => { const d = new Date(), h = d.getHours(); edIns(` @${h < 12 ? '오전' : '오후'} ${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')}`); };
+$('mre').onclick = () => edIns('[>] 답장할 말');
+$('mrc').onclick = () => edIns('[+] ❤️ 1');
+function readImg(input, max, type, done) {
+  const f = input.files[0]; input.value = ''; if (!f) return;
+  const u = URL.createObjectURL(f), im = new Image();
+  im.onload = () => {
+    const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k));
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(u); done(c.toDataURL(type, .86));
+  };
+  im.src = u;
+}
+$('mphfile').onchange = e => readImg(e.target, 700, 'image/jpeg', data => {
+  const n = Math.max(0, ...Object.keys(PH).map(Number)) + 1; PH[n] = data;
+  try { localStorage.setItem('excerpt-chatph', JSON.stringify(PH)); } catch (x) { alert('저장 공간이 부족해서 이 사진은 새로고침하면 사라져요.'); }
+  edIns(`${src.value && !src.value.endsWith('\n') ? '\n' : ''}[${+$('mp').value + 1}] [사진${n}]\n`);
+});
+$('mdecfile').onchange = e => readImg(e.target, 200, 'image/png', data => { const p = MP[+$('mp').value]; p.decimg = data; p.dec = 'img'; mpSave(); mpFill(); render(); });
+const PRE = { fox: ['#f4effa', '#51495f', '#eae2f4', '#79678f', 30], yw: ['#000000', '#ffffff', '#222222', '#ffffff', 36], yj: ['#dceeff', '#34465a', '#bcd8f0', '#527da5', 26], yl: ['#e8eedc', '#536446', '#d7e2bf', '#62734f', 28], cy: ['#f8e7ee', '#705460', '#eed4df', '#98667c', 30], hy: ['#fff0ad', '#514328', '#ffe69a', '#80621f', 26] };
+document.querySelectorAll('[data-pre]').forEach(btn => btn.onclick = () => {
+  const [bg, fg, avb, avf, decs] = PRE[btn.dataset.pre];
+  Object.assign(MP[+$('mp').value], { bg, fg, avb, avf, decs, dec: btn.dataset.pre, shape: 'tail', avs: 'sq', decw: 'all', show: true });
+  mpSave(); mpFill(); render();
+});
+document.body.appendChild($('mdlg'));
+$('mdec').closest('.row').hidden = true;
+/* 버튼 바로 밑에 작게 펼치기 */
+let mdlgY = 0;
+$('mdlgopen').onclick = () => {
+  const d = $('mdlg'); if (d.open) { d.close(); return; }
+  d.style.left = d.style.top = '0px'; d.show(); $('mdlgopen').focus({ preventScroll: true });
+  const r = $('mdlgopen').getBoundingClientRect(), h = d.offsetHeight; mdlgY = r.top;
+  d.style.left = Math.max(8, Math.min(r.left, innerWidth - d.offsetWidth - 8)) + 'px';
+  d.style.top = (r.bottom + 6 + h > innerHeight && r.top - h - 6 > 0 ? r.top - h - 6 : r.bottom + 6) + 'px';
+};
+$('mdlg').addEventListener('click', e => { if (e.target.closest('[data-pre]')) $('mdlg').close(); });
+document.addEventListener('pointerdown', e => { if ($('mdlg').open && !e.target.closest('#mdlg, #mdlgopen')) $('mdlg').close(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('mdlg').close(); });
+document.addEventListener('scroll', () => { if ($('mdlg').open && Math.abs($('mdlgopen').getBoundingClientRect().top - mdlgY) > 4) $('mdlg').close(); }, true);
+window.addEventListener('resize', () => $('mdlg').close());
+$('mdecoff').onclick = () => { MP.forEach((p, i) => { const [, , bg, fg] = MPD[i], { shape, avs, avb, avf, dec, decw, decs } = MPX; Object.assign(p, { bg, fg, shape, avs, avb, avf, dec, decw, decs }); }); mpSave(); mpFill(); render(); };
 $('mpfile').onchange = e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   const u = URL.createObjectURL(f), im = new Image();
@@ -1251,10 +1427,30 @@ $('mpfile').onchange = e => {
 };
 $('mpd').onclick = () => { MP[+$('mp').value].av = ''; mpSave(); mpFill(); render(); };
 mpFill();
-const msgBub = (pi, txt, tr) => {
-  const p = MP[pi], r = p.align === 'right';
-  const av = p.show ? (p.av ? `<img class="av" src="${p.av}" alt="">` : `<span class="av">${esc(Array.from(p.name || '')[0] || '')}</span>`) : '';
-  return `<div class="cm${r ? ' r' : ''}">${av}<div class="bx"><span class="nm">${esc(p.name)}</span><div class="bb" style="background:${p.bg};color:${p.fg}">${inl(txt)}${tr !== null ? `<div class="tr">${inl(tr)}</div>` : ''}</div></div></div>`;
+const FOX = '<svg viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M40 28Q65 48 119 68Q139 61 165 65L195 70Q225 47 260 19Q265 63 252 94L251 117L273 125L253 130L271 147L241 138Q221 157 183 162L173 177Q163 183 156 173L149 162Q113 160 86 145L68 153L72 140L57 139L75 131L81 111L81 98Q58 79 40 28Z" fill="#FFFFFF"/><g stroke="#242126" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M81 98Q58 79 40 28Q65 48 119 68"/><path d="M134 71Q159 61 195 70Q225 47 260 19Q265 63 252 94"/><path d="M81 112L75 132L57 139L77 140L68 153L86 145Q113 160 149 162L157 176Q164 184 173 174L181 163Q208 161 223 151"/><path d="M252 118L273 125L253 130L271 147L241 138"/><path d="M109 110Q128 114 144 130"/><path d="M182 125Q196 110 215 104"/><path d="M158 173Q164 178 170 172"/></g></svg>';
+const DECO = { fox: FOX, yw: '<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><path d="M22 35C20 30 20 17 21 9Q22 5 27 9Q37 17 44 24L52 27L57 18L59 25L64 21L68 27L76 27Q80 13 89 5Q94 1 98 4Q101 6 100 14L100 35Q98 40 101 48L112 59L101 56L112 66L93 61Q91 69 84 73Q59 85 34 75L29 73L29 65L11 71L21 59L6 60L22 50Q18 44 22 35Z" fill="#FFFFFF"/><g fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 35C20 30 20 17 21 9Q22 5 27 9Q37 17 44 24"/><path d="M52 27L57 18L59 25Q63 19 65 23L68 27"/><path d="M76 27Q80 13 89 5Q94 1 98 4Q101 6 100 14L100 35L98 38"/><path d="M28 24L30 20L34 24L34 20L38 25M29 24L32 28"/><path d="M83 27L86 22L89 25L95 22L95 29"/><path d="M36 44Q44 45 51 49"/><path d="M70 47Q78 45 84 41"/><path d="M16 42Q19 41 23 42M16 50L21 48"/><path d="M100 41L105 41M101 47L107 49"/><path d="M24 54Q15 54 6 60Q15 59 23 59Q16 64 11 71Q21 66 29 65"/><path d="M99 53Q107 54 112 59L101 56Q108 62 112 66Q102 61 95 61"/><path d="M32 73Q57 84 82 75Q88 73 91 70"/></g><circle cx="60" cy="57" r="1.15" fill="#000000"/></svg>', yj: '<svg viewBox="0 0 44 29" xmlns="http://www.w3.org/2000/svg" stroke="#222" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5Q22 -1 31 5Q40 1 41 10Q42 15 34 14L35 21L30 25L12 25L9 18L8 14Q1 14 3 8Q5 3 13 5Z" fill="#FFFFFF" stroke="none"/><path d="M13 5C8 3 3 6 3 11Q3 15 8 14M31 5C36 3 41 6 41 11Q41 15 36 14" fill="none" stroke-width="1.15"/><path d="M15 4L16.5 6.5M19 3L20.5 6.5M23 2.5L23 6.5M27 3L25.5 6.5" fill="none" stroke-width="1.15"/><circle cx="16.5" cy="12" r="1.5" fill="#222" stroke="none"/><circle cx="27.5" cy="12" r="1.5" fill="#222" stroke="none"/><path d="M21.2 14.4Q23 13.2 24.8 14.4Q23 15.7 21.2 14.4Z" fill="#222" stroke="none"/><path d="M20 18L23 14.7L26 18" fill="none" stroke-width="1"/><path d="M10 18L8.8 20.8M12 20.5L11 23.2M34 18L35.2 20.8M32 20.5L33 23.2" fill="none" stroke-width="1"/></svg>', yl: '<svg viewBox="0 0 48 40" xmlns="http://www.w3.org/2000/svg" stroke="#29251F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20Q3 12 4 2L16 12Q24 8 32 12L44 3Q46 12 42 21L47 24L42 26L44 30L39 29L36 38Q24 40 12 38L9 29L4 30L6 26L1 24Z" fill="#F5C58F" stroke="none"/><path d="M2 24Q9 21 15 24Q19 23 24 21Q29 23 33 24Q40 21 46 24L42 26L44 30L39 29L36 38Q24 40 12 38L9 29L4 30L6 26Z" fill="#FFF2D9" stroke="none"/><path d="M6 19Q3 12 4 2L16 12M32 12L44 3Q46 12 42 20M7 22L1 24L6 26L4 30M41 23L47 24L42 26L44 30M11 33L12 38M37 33L36 38M18 11L16 8M22 10L21 5M26 10L26 4M30 11L32 7" fill="none"/><path d="M12 20H17M31 20H36M22 22H26L24 25Z" fill="#29251F"/><path d="M24 25L21 29M24 25Q27 29 30 29" fill="none"/></svg>', cy: '<svg viewBox="0 0 48 36" xmlns="http://www.w3.org/2000/svg" stroke="#252525" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18L8 8Q8 6 10 8L14 12Q22 12 29 9L31 3Q32 1 34 4L37 10L37 24Q34 30 20 31L12 30Z" fill="#FFFFFF" stroke="none"/><path d="M8 18L8 8Q8 6 10 8L14 12Q22 12 29 9L31 3Q32 1 34 4L37 10M12 30Q27 33 36 26" fill="none"/><path d="M14 19L19 20M25 19L29 16M23 21L21 25M23 21L26 23" fill="none"/><path d="M12 23H15M31 20H34" stroke="#F5A9C0" stroke-width="3"/><path d="M9 22L2 23M10 25L3 28M12 27L7 34M38 16L46 13M38 20L47 19M38 24L47 26" fill="none" stroke-width="0.8"/></svg>', hy: '<svg viewBox="0 0 64 48" xmlns="http://www.w3.org/2000/svg"><path d="M8 16C6 12 4 9 7 6C10 3 13 6 16 10C25 6 38 6 46 8C49 3 55 2 57 6C59 9 56 13 55 15C59 20 61 28 59 34C57 41 45 45 32 45C19 45 8 41 5 34C2 28 3 22 8 16Z" fill="#FFFFFF"/><path d="M34 7C38 6 43 7 46 8C49 4 54 3 56 6C58 8 55 12 55 15C57 17 58 19 58 21C53 22 49 20 45 20C41 18 39 15 36 12C34 10 33 8 34 7Z" fill="#FF8726"/><g fill="none" stroke="#151511" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10C5 10 5 8 7 6C10 3 13 6 14 9"/><path d="M17 10C25 7 34 6 42 7"/><path d="M47 6C51 3 55 3 57 6L57 9"/><path d="M56 15L58 18"/><path d="M8 16C3 23 2 28 5 34C8 41 19 45 32 45C45 45 57 41 59 34C61 29 59 23 58 20"/><path d="M27.5 26.5L30 25L31 23.8L33 25.2L35 25.8"/></g><path d="M20 21L21 20L22.4 20.5L23 22L22.5 23L20 23L19.4 22ZM37 21L38.5 19.8L39.5 20.2L39.5 22.5L37.3 22.5L36.8 22Z" fill="#151511"/></svg>' };
+const TIME_RE = /\s*@\s*((?:(?:오전|오후|AM|PM)\s*)?\d{1,2}:\d{2}(?:\s*(?:AM|PM))?)(?:\s+(\d+))?\s*$/i;
+const msgGroup = (pi, items) => {
+  const p = MP[pi], r = p.align === 'right', sq = p.avs === 'sq' ? ' sq' : '';
+  const av = p.show ? (p.av ? `<img class="av${sq}" src="${p.av}" alt="">` : `<span class="av${sq}" style="background:${p.avb};color:${p.avf}">${esc(p.ini || Array.from(p.name || '')[0] || '')}</span>`) : '';
+  const art = DECO[p.dec] ? (r ? '' : DECO[p.dec]) : (p.dec === 'img' && p.decimg ? `<img src="${p.decimg}" alt="">` : '');
+  const body = items.map((it, i) => {
+    let t = it.text, time = '', unread = '';
+    const tm = t.match(TIME_RE); if (tm) { t = t.slice(0, tm.index); time = tm[1]; unread = tm[2] || ''; }
+    const ph = t.trim().match(/^\[사진(\d+)\]$/), img = ph && PH[ph[1]];
+    const inner = (it.re !== null ? `<div class="qt">${inl(it.re)}</div>` : '') + (img ? `<img src="${img}" alt="">` : inl(t)) + (it.tr !== null ? `<div class="tr">${inl(it.tr)}</div>` : '');
+    const dec = art && (p.decw === 'all' || i === items.length - 1) ? `<span class="dec" style="width:${+p.decs}px">${art}</span>` : '';
+    const dec0 = !!dec;
+    return `<div class="bw${i ? '' : ' first'}"><div class="bb${p.shape === 'tail' ? ' tail' : ''}${img ? ' ph' : ''}${dec0 && p.dec === 'yw' ? ' inpad' : ''}" style="background:${p.bg};color:${p.fg}">${inner}</div>${dec}</div>`
+      + (it.rc !== null ? `<div class="rc">${inl(it.rc)}</div>` : '')
+      + (time ? `<div class="tm">${unread ? `<b>${unread}</b>` : ''}<i>${esc(time)}</i></div>` : '');
+  }).join('');
+  return `<div class="cm${r ? ' r' : ''}">${av}<div class="bx${art ? ' hasdec' : ''}"${art ? ` style="padding-${r ? 'left' : 'right'}:${Math.max(0, p.decs - 8)}px"` : ''}><span class="nm">${esc(p.name)}</span>${body}</div></div>`;
+};
+const chatTop = () => {
+  if (MODE !== 'chat' || !CO.mtop) return '';
+  const ic = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+  return `<div class="ctop">${ic('M15 5l-7 7 7 7')}<span class="rn">${esc(CO.mroom)}${CO.mcnt ? `<small>${esc(CO.mcnt)}</small>` : ''}</span>${ic('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4')}${ic('M4 6h16M4 12h16M4 18h16')}</div>`;
 };
 /* 일반 / 채팅 모드 */
 const CHAT_SAMPLE = '--12월 19일 토요일--\n[s] 유연 님이 채팅방에 초대했습니다.\n[1] 일단 아무말.\n[2] 여기에 외국어 원문 적고\n[-] 번역은 여따 하믄 댐.\n[1] ==형광펜==도 됨 신기하네';
@@ -1263,7 +1459,8 @@ const MT = { normal: '', chat: CHAT_SAMPLE };
 function saveModes() { try { const t = Object.assign({}, MT); t[MODE] = src.value; localStorage.setItem('excerpt-modes', JSON.stringify({ mode: MODE, t })); } catch (e) {} }
 function applyMode() {
   document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === MODE));
-  $('msec').hidden = MODE !== 'chat';
+  $('msec').hidden = $('mdsec').hidden = MODE !== 'chat';
+  ['sx', 'al', 'cols'].forEach(id => { const r = $(id) && $(id).closest('.row'); if (r) r.hidden = MODE === 'chat'; });
 }
 function setMode(m) {
   if (m === MODE) return;
@@ -1280,6 +1477,17 @@ function modeInit() {
   applyMode();
 }
 document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+const CUT = /^[ \t]*===[ \t]*$/;
+var pg = 0, pgN = 1, pgV = null;
+const cutList = () => String($('cutimg').value).split(',').filter(Boolean).map(Number);
+function cutHasImg(i) { return pgN < 2 || cutList().includes(i); }
+function cutSync() {
+  $('cutbar').hidden = pgN < 2;
+  $('ccount').textContent = `${pg + 1} / ${pgN}`;
+  $('cprev').disabled = pg === 0; $('cnext').disabled = pg === pgN - 1;
+  $('cimgrow').hidden = !($('bon').checked && bimgs.length); $('cimgon').checked = cutList().includes(pg);
+}
+const goPg = i => { pg = i; sel = -1; bsel = -1; render(); };
 function render() {
   const y = scrollY, vw = document.querySelector('.view'), vt = vw ? vw.scrollTop : 0;
   render0();
@@ -1331,27 +1539,39 @@ function render0() {
     document.querySelector(`[data-t="h${n}"]`).style.setProperty('--sw', $(n === 1 ? 'hl' : 'hl' + n).value);
   });
   if (typeof gpSync === 'function') gpSync();
-  st.setProperty('--cols', $('cols').value === '1' ? 'auto' : $('cols').value);
+  st.setProperty('--cols', MODE === 'chat' || $('cols').value === '1' ? 'auto' : $('cols').value);
   st.setProperty('--bgf', $('cbg').value);
   st.setProperty('--al', $('al').value);
   st.setProperty('--va', $('va').value === 'center' ? 'safe center' : $('va').value);
   st.setProperty('--iar', $('iar').value);
   st.aspectRatio = $('ratio').value; $('ratio').dataset.p = $('ratio').value;
   card.classList.toggle('ind', $('ind').checked); 
-  let h = '';
-  const LN = balanceLines(src.value.split('\n'));
+  let h = chatTop(), cg = null;
+  const flush = () => { if (cg) h += msgGroup(cg.pi, cg.items); cg = null; };
+  const ALL = balanceLines(src.value.split('\n')), RAW = src.value.split('\n'), PG = [[]];
+  RAW.forEach((r, i) => { if (CUT.test(r)) PG.push([]); else PG[PG.length - 1].push(ALL[i]); });
+  pgN = PG.length;
+  if (src.value !== pgV) { if (pgV !== null) pg = src.value.slice(0, src.selectionStart).split('\n').filter(x => CUT.test(x)).length; pgV = src.value; }
+  pg = Math.max(0, Math.min(pg, pgN - 1));
+  const LN = PG[pg];
+  cutSync();
   const skipN = new Set();
   LN.forEach((raw, n) => {
     if (skipN.has(n)) return;
     const l = raw.trim(); let m;
+    if ((m = l.match(/^\[([1-6])\]\s*(.*)$/))) {
+      const it = { text: m[2], tr: null, re: null, rc: null }, pi = +m[1] - 1;
+      for (let j = n + 1, x; j < LN.length && (x = LN[j].trim().match(/^\[([->+])\]\s*(.*)$/)); j++) {
+        it[{ '-': 'tr', '>': 're', '+': 'rc' }[x[1]]] = x[2]; skipN.add(j);
+      }
+      if (cg && cg.pi === pi && CO.mgrp) cg.items.push(it);
+      else { flush(); cg = { pi, items: [it] }; }
+      return;
+    }
+    flush();
     if (!l) h += '<div class="sp"></div>';
     else if (l === '---') h += '<hr class="hr">';
     else if ((m = l.match(/^\[img(\d+)\]$/i))) { const s = imgs[m[1]-1]; if (s) h += `<figure><img src="${s}" alt=""></figure>`; }
-    else if ((m = l.match(/^\[([1-6])\]\s*(.*)$/))) {
-      let tr = null, t2 = LN[n + 1] ? LN[n + 1].trim().match(/^\[-\]\s*(.*)$/) : null;
-      if (t2) { tr = t2[1]; skipN.add(n + 1); }
-      h += msgBub(+m[1] - 1, m[2], tr);
-    }
     else if ((m = l.match(/^\[s\]\s*(.*)$/i))) h += `<div class="cp"><span>${inl(m[1])}</span></div>`;
     else if ((m = l.match(/^--(?!-)\s*(.+?)\s*--$/))) h += `<div class="cp d"><span>${inl(m[1])}</span></div>`;
     else if (l.startsWith('### ')) h += `<p class="t h3">${inl(l.slice(4))}</p>`;
@@ -1360,6 +1580,7 @@ function render0() {
     else if (l.startsWith('-# ')) h += `<p class="t sm">${inl(l.slice(3))}</p>`;
     else { const ih = inl(raw.replace(/\s+$/, '')), um = ih.match(/class="ul" data-v="([123])"/); h += `<p class="t${um ? ' dl' : ''}"${um ? ` data-v="${um[1]}"` : ''}>${ih}</p>`; }
   });
+  flush();
   $('bgctl').hidden = !bgImg; $('bgdel').hidden = !bgImg;
   const bgM = $('bgm').value || 'color';
   $('bgseg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.bg === bgM));
@@ -1369,19 +1590,19 @@ function render0() {
   const bgHtml = (bgImg && bgM === 'image') ? `<div class="bgl" style="inset:${-V.bgb * 2}px;background-image:url('${bgImg}');background-position:${V.bgx}% ${V.bgy}%;transform:scale(${V.bgz / 100});transform-origin:${V.bgx}% ${V.bgy}%;filter:blur(${V.bgb}px)"></div>${CD.b}<div class="bgo" style="background:${$('bgoc').value};opacity:${V.bgoo / 100}"></div>` : CD.b;
   const ta = $('tal').value || $('al').value;
   let top = '';
-  if ($('ttl').value) top += `<p class="t tt" style="font-size:${V.tsz}px;text-align:${ta};font-weight:${$('tw').value};margin-bottom:${V.tgap}px">${inl($('ttl').value)}</p>`;
-  if ($('sub').value) top += `<p class="t st" style="font-size:${V.ssz}px;text-align:${ta};font-weight:${$('sw').value}">${inl($('sub').value)}</p>`;
-  if ($('hd3').value) top += `<p class="t h3" style="text-align:${ta}">${inl($('hd3').value)}</p>`;
+  if (pg === 0 && $('ttl').value) top += `<p class="t tt" style="font-size:${V.tsz}px;text-align:${ta};font-weight:${$('tw').value};margin-bottom:${V.tgap}px">${inl($('ttl').value)}</p>`;
+  if (pg === 0 && $('sub').value) top += `<p class="t st" style="font-size:${V.ssz}px;text-align:${ta};font-weight:${$('sw').value}">${inl($('sub').value)}</p>`;
+  if (pg === 0 && $('hd3').value) top += `<p class="t h3" style="text-align:${ta}">${inl($('hd3').value)}</p>`;
   const cc = $('crc').value, cm = $('crm').value, cal = $('cal').value;
   const cdef = '#1c1b22', k1 = $('crcc').value.toLowerCase() === cdef ? '' : $('crcc').value, k2 = $('crmc').value.toLowerCase() === cdef ? '' : $('crmc').value;
   const crs = (x, c, d = 'd7', w = '') => `<span${c ? '' : ' class="' + d + '"'}${c || w ? ' style="' + (c ? 'color:' + c + ';' : '') + (w ? 'font-weight:' + w : '') + '"' : ''}>${inl(x)}</span>`;
-  const cr = !(cc || cm) ? '' : cal === 'between'
+  const cr = pg > 0 || !(cc || cm) ? '' : cal === 'between'
     ? `<p class="t cr" style="font-size:${V.csz}px;display:flex;justify-content:space-between;gap:12px">${crs(cc, k1, 'd7', 600)}${crs(cm, k2, 'd4')}</p>`
     : `<p class="t cr" style="font-size:${V.csz}px;text-align:${cal}">${[cc && crs(cc, k1, 'd7', 600), cm && crs(cm, k2, 'd4')].filter(Boolean).join('<span class="d4"> · </span>')}</p>`;
   const fns = notes.length ? `<div class="fns">${notes.map((x, i) => `<p class="t"><span>${i + 1}</span><span>${x}</span></p>`).join('')}</div>` : '';
   const bf = (b, k, mg) => `<div class="bimg${k === bsel ? ' on' : ''}" data-b="${k}" style="height:${b.h}px;border-radius:${b.rad}px;${mg}"><img src="${imgs[b.i]}" alt="" draggable="false" style="object-position:${b.ox}% ${b.oy}%;transform:scale(${b.z / 100});transform-origin:${b.ox}% ${b.oy}%"></div>`;
   const bOn = $('bon').checked, sOn = $('son').checked;
-  const grp = p => bimgs.map((b, k) => [b, k]).filter(([b]) => bOn && b.pos === p && imgs[b.i]);
+  const grp = p => bimgs.map((b, k) => [b, k]).filter(([b]) => bOn && cutHasImg(pg) && b.pos === p && imgs[b.i]);
   const tp = grp('top'), bt = grp('bottom'), lf = grp('left'), rt = grp('right');
   let mid = `<div class="bd">${h}</div>`;
   if (lf.length || rt.length) {
@@ -2080,6 +2301,26 @@ var RS = [];
     };
   });
 })();
+/* 채팅 모드 항목의 기본값 버튼 (프로필 항목은 고른 번호의 기본값) */
+[...Object.keys(MPF), 'mps', 'mtop', 'mroom', 'mcnt', 'mgrp'].forEach(id => {
+  const el = $(id), r = el && el.closest('.row, .chk'); if (!r) return;
+  const defOf = () => {
+    if (id === 'mps') return true;
+    if (id in CO) return { mtop: false, mroom: '채팅방', mcnt: '', mgrp: true }[id];
+    const [name, align, bg, fg] = MPD[+$('mp').value];
+    return String(Object.assign({ name, align, bg, fg }, MPX)[MPF[id]]);
+  };
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'rs'; b.textContent = '↺'; b.title = '기본값으로'; b.setAttribute('aria-label', '기본값으로 되돌리기');
+  if (el.type === 'color') { const w = document.createElement('span'); w.className = 'cw'; el.before(w); w.append(b, el); }
+  else (r.classList.contains('row') ? r.firstElementChild : r).appendChild(b);
+  RS.push({ b, ctl: [el], defOf });
+  b.onclick = ev => {
+    ev.preventDefault(); ev.stopPropagation();
+    if (el.type === 'checkbox') el.checked = defOf(); else el.value = defOf();
+    el.dispatchEvent(new Event(el.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true }));
+    refreshRs();
+  };
+});
 function refreshRs() {
   RS.forEach(({ b, ctl, defOf }) => b.classList.toggle('mod', ctl.some(e => e.type === 'checkbox' ? e.checked !== defOf(e) : String(e.value).toLowerCase() !== String(defOf(e)).toLowerCase())));
 }
@@ -2197,6 +2438,28 @@ $('qtb').onclick = () => {
   else src.setRangeText('“' + v.slice(a, z) + '”', a, z, 'end');
   src.focus(); render();
 };
+$('cutb').onclick = () => insert('\n===\n');
+$('cprev').onclick = () => goPg(pg - 1);
+$('cnext').onclick = () => goPg(pg + 1);
+$('cimgon').oninput = e => { const x = new Set(cutList()); e.target.checked ? x.add(pg) : x.delete(pg); $('cutimg').value = [...x].join(','); render(); };
+$('call').onclick = async () => {
+  const b = $('call'), done = nowBusy(b, '저장 중…'), keep = pg, out = [], base = nextName();
+  try {
+    for (let i = 0; i < pgN; i++) { goPg(i); out.push([await makeImgT('png'), base + '_' + (i + 1) + '.png']); }
+    if (IS_IOS) await cutResult(out);
+    else for (const [url, name] of out) { const a = document.createElement('a'); a.download = name; a.href = url; document.body.appendChild(a); a.click(); a.remove(); await new Promise(r => setTimeout(r, 350)); }
+  } catch (err) { alert(err && err.message === 'TIMEOUT' ? TIMEOUT_MSG : '이미지를 저장하지 못했어요: ' + (err && err.message || err)); }
+  finally { goPg(keep); done(); }
+};
+// 아이폰: 만들어진 이미지를 모아 보여 주고, 한 번 더 눌러 저장해요
+async function cutResult(out) {
+  const files = await Promise.all(out.map(async ([u, n]) => new File([await (await fetch(u)).blob()], n, { type: 'image/png' })));
+  const bg = document.createElement('div'); bg.className = 'rs-bg';
+  bg.innerHTML = '<div class="rs-box"><h3>' + files.length + '장이 만들어졌어요</h3>' + out.map(([u]) => '<img src="' + u + '" alt="">').join('') + '<div class="rs-row"><button type="button" class="cl">닫기</button><button type="button" class="pri">모두 저장</button></div><p>버튼이 안 되면 이미지를 하나씩 길게 눌러 저장해 주세요.</p></div>';
+  bg.querySelector('.cl').onclick = () => bg.remove();
+  bg.querySelector('.pri').onclick = async () => { if (navigator.canShare && navigator.canShare({ files })) { try { await navigator.share({ files }); bg.remove(); } catch (e) {} } };
+  document.body.appendChild(bg);
+}
 $('hrb').onclick = () => insert('\n---\n');
 $('dtb').onclick = () => { const d = new Date(); insert(`${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`); };
 $('wsb').onclick = () => { src.value = src.value.replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n').trim(); render(); };
@@ -2267,14 +2530,44 @@ $('pvt').onclick = () => { const f = $('vw').classList.toggle('full'); $('pvt').
 $('pvb').onclick = openPv; $('pvx').onclick = closePv;
 $('pv').onclick = e => { if (e.target === $('pv')) closePv(); };
 addEventListener('keydown', e => { if (e.key === 'Escape') { closePv(); $('ps').hidden = true; } });
-const PK = 'excerpt-presets';
+const PK = 'excerpt-presets', PMK = 'excerpt-preset-meta';
 const pget = () => { try { return JSON.parse(localStorage.getItem(PK) || '{}'); } catch (e) { return {}; } };
-const pput = p => { try { localStorage.setItem(PK, JSON.stringify(p)); } catch (e) {} };
-const pnames = () => Object.keys(pget());
+const pput = p => { try { localStorage.setItem(PK, JSON.stringify(p)); return true; } catch (e) { alert('저장 공간이 부족해서 프리셋을 저장하지 못했어요.'); return false; } };
+// 순서·즐겨찾기·폴더는 따로 저장해요. 예전에 저장한 프리셋은 그대로 보여요.
+function mget() {
+  let m; try { m = JSON.parse(localStorage.getItem(PMK) || '{}'); } catch (e) { m = {}; }
+  const names = Object.keys(pget());
+  const folders = (Array.isArray(m.folders) ? m.folders : []).filter(f => f && typeof f.id === 'string' && typeof f.name === 'string');
+  const order = [...new Set(m.order || [])].filter(n => names.includes(n));
+  names.forEach(n => { if (!order.includes(n)) order.push(n); });
+  const inF = new Map(Object.entries(m.in || {}).filter(([n, id]) => names.includes(n) && folders.some(f => f.id === id)));
+  return { order, folders, fav: new Set((m.fav || []).filter(n => names.includes(n))), in: inF };
+}
+const mput = m => { try { localStorage.setItem(PMK, JSON.stringify({ order: m.order, folders: m.folders, fav: [...m.fav], in: Object.fromEntries(m.in) })); } catch (e) {} };
+const attr = s => esc(String(s)).replace(/"/g, '&quot;');
+const col = (v, d) => /^#[0-9a-f]{3,8}$/i.test(v) ? v : d;
+let pView = 'all', pMenu = null;
 function plist() {
-  const n = pnames();
-  $('pl').innerHTML = n.length ? n.map((k, i) => `<div class="pr" data-i="${i}"><button type="button" class="pa">${esc(k)}</button><button type="button" class="pd" aria-label="삭제">✕</button></div>`).join('')
-    : '<div class="pe">저장된 프리셋이 없습니다.</div>';
+  const p = pget(), m = mget();
+  if (pView !== 'all' && pView !== 'fav' && !m.folders.some(f => f.id === pView)) pView = 'all';
+  const inView = (n, v) => v === 'all' || (v === 'fav' ? m.fav.has(n) : m.in.get(n) === v);
+  const tab = (v, label) => `<button type="button" data-v="${attr(v)}" class="${v === pView ? 'on' : ''}"><span>${esc(label)}</span><small>${m.order.filter(n => inView(n, v)).length}</small></button>`;
+  $('pside').innerHTML = tab('all', '전체') + tab('fav', '★ 즐겨찾기') + m.folders.map(f => tab(f.id, f.name)).join('') + '<button type="button" id="pnew">＋ 새 폴더</button>';
+  const cur = m.folders.find(f => f.id === pView), list = m.order.filter(n => inView(n, pView));
+  $('pnav').innerHTML = `<b>${esc(cur ? cur.name : pView === 'fav' ? '즐겨찾기' : '전체')} · ${list.length}개</b>`
+    + (cur ? '<button type="button" data-f="ren">이름 바꾸기</button><button type="button" data-f="del">폴더 삭제</button>' : '');
+  $('pl').innerHTML = list.length ? list.map(n => {
+    const o = p[n] || {}, fc = col(o.fg, '#1c1b22'), fo = m.folders.find(f => f.id === m.in.get(n));
+    const meta = [o.ratio, fo && fo.name].filter(Boolean).join(' · ');
+    const hi = col(o.hl, '#fff3a3');
+    return `<div class="pr" data-n="${attr(n)}">
+      <button type="button" class="pa" style="background:${col(o.cbg, '#ffffff')};color:${fc}"><b>${esc(n)}</b><i style="background:${fc}"></i><i class="hi" style="background:${hi}"></i><i class="sh" style="background:${fc}"></i></button>
+      <div class="bar2"><span class="grip" aria-hidden="true">⠿</span><small>${esc(meta)}</small>
+      <button type="button" class="ib star${m.fav.has(n) ? ' on' : ''}" aria-label="즐겨찾기" aria-pressed="${m.fav.has(n)}">${m.fav.has(n) ? '★' : '☆'}</button>
+      <button type="button" class="ib more" aria-label="더 보기">⋮</button></div>${pMenu === n ? `<div class="menu">
+        <select aria-label="폴더 이동"><option value="">폴더 없음</option>${m.folders.map(f => `<option value="${attr(f.id)}"${m.in.get(n) === f.id ? ' selected' : ''}>${esc(f.name)}</option>`).join('')}</select>
+        <button type="button" data-a="ren">이름</button><button type="button" data-a="over">덮어쓰기</button><button type="button" data-a="exp">내보내기</button><button type="button" data-a="del" class="del">삭제</button></div>` : ''}</div>`;
+  }).join('') : `<div class="pe">${pView === 'all' ? '저장된 프리셋이 없습니다.<br>이름을 적고 저장하면 지금 설정이 담겨요.' : '아직 비어 있어요.<br>프리셋의 ⋮ 메뉴나 끌어다 놓기로 담을 수 있어요.'}</div>`;
 }
 function applyP(name) {
   const o = pget()[name]; if (!o) return;
@@ -2284,19 +2577,91 @@ function applyP(name) {
 }
 function pSave() {
   const n = $('pni').value.trim(); if (!n) { $('pni').focus(); return; }
-  const p = pget(); p[n] = snapS(); pput(p); $('pni').value = ''; plist();
+  const p = pget(), m = mget(), isNew = !Object.hasOwn(p, n);
+  if (!isNew && !confirm(n + ' 프리셋을 덮어쓸까요?')) return;
+  p[n] = snapS(); if (!pput(p)) return;
+  if (isNew) { m.order.push(n); if (pView === 'fav') m.fav.add(n); else if (pView !== 'all') m.in.set(n, pView); }
+  mput(m); $('pni').value = ''; plist();
 }
 $('pok').onclick = pSave;
 $('pni').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); pSave(); } };
-$('pl').onclick = e => {
-  const r = e.target.closest('.pr'); if (!r) return;
-  const n = pnames()[+r.dataset.i]; if (n === undefined) return;
-  if (e.target.closest('.pd')) { if (confirm(n + ' 프리셋을 삭제할까요?')) { const p = pget(); delete p[n]; pput(p); plist(); } }
-  else { applyP(n); $('ps').hidden = true; }
+$('pside').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'pnew') {
+    const name = (prompt('새 폴더 이름') || '').trim(); if (!name) return;
+    const m = mget(), id = 'f' + Date.now().toString(36); m.folders.push({ id, name }); mput(m); pView = id;
+  } else pView = b.dataset.v;
+  pMenu = null; plist();
 };
-const snapS = () => { const o = {}; IDS.forEach(k => { const e = E(k); o[k] = e.type === 'checkbox' ? e.checked : e.value; }); return o; };
-$('psb').onclick = () => { plist(); $('ps').hidden = false; if (matchMedia('(hover:hover)').matches) setTimeout(() => $('pni').focus(), 30); };
-$('rst').onclick = () => { if (confirm('모든 설정과 글을 기본값으로 되돌릴까요?')) { try { localStorage.removeItem('excerpt-editor'); localStorage.removeItem('excerpt-msgr'); localStorage.removeItem('excerpt-modes'); } catch (e) {} location.reload(); } };
+$('pnav').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const m = mget(), f = m.folders.find(x => x.id === pView); if (!f) return;
+  if (b.dataset.f === 'ren') { const name = (prompt('폴더 이름', f.name) || '').trim(); if (!name) return; f.name = name; }
+  else { if (!confirm(f.name + ' 폴더를 삭제할까요? 안의 프리셋은 남아요.')) return; m.folders = m.folders.filter(x => x !== f); pView = 'all'; }
+  mput(m); plist();
+};
+$('pl').onclick = e => {
+  const r = e.target.closest('.pr'); if (!r || e.target.closest('.grip,select')) return;
+  const n = r.dataset.n, p = pget(), m = mget();
+  if (e.target.closest('.star')) { m.fav.has(n) ? m.fav.delete(n) : m.fav.add(n); mput(m); plist(); return; }
+  if (e.target.closest('.more')) { pMenu = pMenu === n ? null : n; plist(); return; }
+  const a = e.target.closest('[data-a]');
+  if (!a) { if (e.target.closest('.menu')) return; applyP(n); pMenu = null; $('ps').hidden = true; return; }
+  const k = a.dataset.a;
+  if (k === 'exp') dlJson({ current: p[n] }, n.replace(/[\\/:*?"<>|]/g, '_') + '.json');
+  else if (k === 'over') { if (!confirm(n + ' 프리셋을 지금 설정으로 덮어쓸까요?')) return; p[n] = snapS(); if (!pput(p)) return; }
+  else if (k === 'del') { if (!confirm(n + ' 프리셋을 삭제할까요?')) return; delete p[n]; if (!pput(p)) return; m.order = m.order.filter(x => x !== n); m.fav.delete(n); m.in.delete(n); mput(m); }
+  else if (k === 'ren') {
+    const to = (prompt('프리셋 이름', n) || '').trim(); if (!to || to === n) return;
+    if (Object.hasOwn(p, to)) { alert('같은 이름의 프리셋이 있어요.'); return; }
+    p[to] = p[n]; delete p[n]; if (!pput(p)) return;
+    m.order = m.order.map(x => x === n ? to : x);
+    if (m.fav.delete(n)) m.fav.add(to);
+    if (m.in.has(n)) { m.in.set(to, m.in.get(n)); m.in.delete(n); }
+    mput(m);
+  }
+  pMenu = null; plist();
+};
+$('pl').onchange = e => {
+  const r = e.target.closest('.pr'); if (!r || e.target.tagName !== 'SELECT') return;
+  const m = mget(); if (e.target.value) m.in.set(r.dataset.n, e.target.value); else m.in.delete(r.dataset.n);
+  mput(m); pMenu = null; plist();
+};
+// 끌어서 순서 바꾸기 · 폴더에 넣기 (마우스와 터치 공용)
+let pDrag = null;
+const dropClear = () => $('ps').querySelectorAll('.drop-above,.drop-below,.drop-into').forEach(x => x.classList.remove('drop-above', 'drop-below', 'drop-into'));
+$('pl').onpointerdown = e => {
+  const g = e.target.closest('.grip'); if (!g) return;
+  e.preventDefault(); g.setPointerCapture(e.pointerId); pDrag = { n: g.closest('.pr').dataset.n, to: null };
+};
+$('pl').onpointermove = e => {
+  if (!pDrag) return;
+  dropClear(); pDrag.to = null;
+  const t = document.elementFromPoint(e.clientX, e.clientY); if (!t) return;
+  const row = t.closest('#pl .pr'), side = t.closest('#pside button[data-v]');
+  if (row && row.dataset.n !== pDrag.n) {
+    const b = row.getBoundingClientRect(), after = e.clientX > b.left + b.width / 2;
+    row.classList.add(after ? 'drop-below' : 'drop-above'); pDrag.to = { n: row.dataset.n, after };
+  } else if (side) { side.classList.add('drop-into'); pDrag.to = { v: side.dataset.v }; }
+  const l = $('pl').getBoundingClientRect();
+  if (e.clientY < l.top + 30) $('pl').scrollTop -= 8; else if (e.clientY > l.bottom - 30) $('pl').scrollTop += 8;
+};
+$('pl').onpointerup = () => {
+  if (!pDrag) return;
+  const { n, to } = pDrag; pDrag = null; dropClear(); if (!to) return;
+  const m = mget();
+  if (to.n !== undefined) {
+    m.order = m.order.filter(x => x !== n);
+    m.order.splice(m.order.indexOf(to.n) + (to.after ? 1 : 0), 0, n);
+  } else if (to.v === 'fav') m.fav.add(n);
+  else if (to.v === 'all') m.in.delete(n);
+  else m.in.set(n, to.v);
+  mput(m); plist();
+};
+$('pl').onpointercancel = () => { pDrag = null; dropClear(); };
+const snapS = () => { const o = {}; IDS.filter(k => k !== 'cutimg').forEach(k => { const e = E(k); o[k] = e.type === 'checkbox' ? e.checked : e.value; }); return o; };
+$('psb').onclick = () => { pMenu = null; plist(); $('ps').hidden = false; if (matchMedia('(hover:hover)').matches) setTimeout(() => $('pni').focus(), 30); };
+$('rst').onclick = () => { if (confirm('모든 설정과 글을 기본값으로 되돌릴까요?')) { try { localStorage.removeItem('excerpt-editor'); localStorage.removeItem('excerpt-msgr'); localStorage.removeItem('excerpt-chat'); localStorage.removeItem('excerpt-chatph'); localStorage.removeItem('excerpt-modes'); } catch (e) {} location.reload(); } };
 $('psx').onclick = () => { $('ps').hidden = true; };
 $('ps').onclick = e => { if (e.target === $('ps')) $('ps').hidden = true; };
 const dlJson = (obj, name) => {
@@ -2305,7 +2670,7 @@ const dlJson = (obj, name) => {
   a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
 $('pexp1').onclick = () => dlJson({ current: snapS() }, 'excerpt-preset.json');
-$('pexp2').onclick = () => dlJson({ presets: pget(), current: snapS() }, 'excerpt-presets.json');
+$('pexp2').onclick = () => dlJson({ presets: pget(), meta: JSON.parse(localStorage.getItem(PMK) || 'null'), current: snapS() }, 'excerpt-presets.json');
 const pImport = all => e => {
   const f = e.target.files[0]; if (!f) return;
   const r = new FileReader();
@@ -2314,7 +2679,16 @@ const pImport = all => e => {
       const o = JSON.parse(r.result), p = pget(), nm = f.name.replace(/\.json$/i, '') || '불러온 설정';
       if (all) { Object.assign(p, o.presets || {}); if (!o.presets && o.current) p[nm] = o.current; }
       else if (o.current) p[nm] = o.current; else Object.assign(p, o.presets || {});
-      pput(p); plist(); alert('프리셋을 불러왔어요.');
+      if (!pput(p)) return;
+      if (all && o.meta) {
+        const m = mget(), x = o.meta;
+        (x.folders || []).forEach(f => { if (f && !m.folders.some(g => g.id === f.id)) m.folders.push(f); });
+        (x.fav || []).forEach(n => m.fav.add(n));
+        Object.entries(x.in || {}).forEach(([n, id]) => m.in.set(n, id));
+        m.order = [...new Set([...(x.order || []), ...m.order])];
+        mput(m);
+      }
+      plist(); alert('프리셋을 불러왔어요.');
     } catch (x) { alert('프리셋 파일을 읽지 못했어요.'); }
   };
   r.readAsText(f); e.target.value = '';
