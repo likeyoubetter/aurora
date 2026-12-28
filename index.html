@@ -1669,7 +1669,7 @@ function render0() {
   const cc = $('crc').value, cm = $('crm').value, cal = $('cal').value;
   const cdef = '#1c1b22', k1 = $('crcc').value.toLowerCase() === cdef ? '' : $('crcc').value, k2 = $('crmc').value.toLowerCase() === cdef ? '' : $('crmc').value;
   const crs = (x, c, d = 'd7', w = '') => `<span${c ? '' : ' class="' + d + '"'}${c || w ? ' style="' + (c ? 'color:' + c + ';' : '') + (w ? 'font-weight:' + w : '') + '"' : ''}>${inl(x)}</span>`;
-  const cr = pg > 0 || !(cc || cm) ? '' : cal === 'between'
+  const cr = !(cc || cm) ? '' : cal === 'between'
     ? `<p class="t cr" style="font-size:${V.csz}px;display:flex;justify-content:space-between;gap:12px">${crs(cc, k1, 'd7', 600)}${crs(cm, k2, 'd4')}</p>`
     : `<p class="t cr" style="font-size:${V.csz}px;text-align:${cal}">${[cc && crs(cc, k1, 'd7', 600), cm && crs(cm, k2, 'd4')].filter(Boolean).join('<span class="d4"> · </span>')}</p>`;
   const fns = notes.length ? `<div class="fns">${notes.map((x, i) => `<p class="t"><span>${i + 1}</span><span>${x}</span></p>`).join('')}</div>` : '';
