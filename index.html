@@ -28,6 +28,8 @@
 .cm .bw{position:relative;max-width:100%;display:flex;margin-bottom:.3em}
 .cm .bw:last-child{margin-bottom:0}
 .cm .bw .bb{min-width:0}
+.cm .bbw{position:relative;display:flex;min-width:0}
+.cm.r .bw{justify-content:flex-end}
 .cm .dec{position:absolute;bottom:-.45em;left:100%;margin-left:-9px;line-height:0;pointer-events:none;z-index:1}
 .cm .dec svg,.cm .dec img{width:100%;height:auto;display:block;overflow:visible}
 .cm.r .dec{left:auto;right:100%;margin:0 -9px 0 0;transform:scaleX(-1)}
@@ -35,10 +37,9 @@
 .cm .bb.tail{border-radius:13px;border-color:transparent}
 .cm:not(.r) .bw.first .bb.tail{border-top-left-radius:3px}
 .cm.r .bw.first .bb.tail{border-top-right-radius:3px}
-.cm .tm{display:flex;gap:6px;font-size:max(10px,.66em);line-height:1.3;margin:.1em 0 .5em}
+.cm .tm{flex:none;align-self:flex-end;display:flex;flex-direction:column;align-items:flex-start;font-size:max(10px,.66em);line-height:1.3;margin:0 0 2px 6px;white-space:nowrap}
+.cm.r .tm{order:-1;align-items:flex-end;margin:0 6px 2px 0}
 .cm .tm i{font-style:normal;opacity:.5}
-.cm .tm b{color:#d9a400}
-.cm .tm:last-child{margin-bottom:0}
 .cm .bb.ph{padding:0;overflow:hidden;background:none!important}
 .cm .bb.ph img{display:block;width:100%;max-width:14em;height:auto}
 .cm .bb .qt{font-size:.8em;opacity:.6;border-bottom:1px solid currentColor;padding-bottom:.35em;margin-bottom:.4em}
@@ -817,6 +818,7 @@ details.sec>summary::after{margin-left:auto;border-color:#000}
       <div class="row s"><span>말풍선색</span><input type="color" id="mpb" value="#ffffff"></div>
       <div class="row s"><span>글자색</span><input type="color" id="mpt" value="#1c1b22"></div>
       <div class="row s"><span>말풍선 모양</span><select id="mshape"><option value="round">기본</option><option value="tail">꼬리 모서리</option></select></div>
+      <div class="row s"><span>안 읽은 숫자색</span><input type="color" id="mun" value="#d9a400"></div>
       <div class="row s"><span>사진 모양</span><select id="mavs"><option value="circle">원형</option><option value="sq">둥근 사각</option></select></div>
       <div class="row s"><span>사진 대신 글자</span><input type="text" class="tx" id="mini" maxlength="2"></div>
       <div class="row s"><span>사진 배경</span><input type="color" id="mavb" value="#d9d9de"></div>
@@ -1368,14 +1370,16 @@ ed.addEventListener('dragstart', e => e.preventDefault());
 document.addEventListener('selectionchange', edSelSync);
 /* 메신저(채팅) 말풍선 프로필 */
 const MPD = [['A','right','#ffe500','#3a1d1d'],['B','left','#ffffff','#1c1b22'],['C','left','#f1f1f4','#1c1b22'],['D','left','#dff5e1','#1c1b22'],['E','left','#fde2ea','#1c1b22'],['F','left','#e3e8fd','#1c1b22']];
+const UNC = { yl: '#7f9445', cy: '#c4628c', yj: '#3f86cf', hy: '#c99700', yw: '#000000', fox: '#8566cc' };
+const uncOf = p => p.unc || UNC[p.dec] || '#d9a400';
 const MPX = { shape: 'round', avs: 'circle', ini: '', avb: '#d9d9de', avf: '#ffffff', dec: '', decw: 'all', decs: 30, decimg: '' };
 const MP = MPD.map(([name, align, bg, fg]) => Object.assign({ name, align, bg, fg, show: true, av: '' }, MPX));
 try { const d = JSON.parse(localStorage.getItem('excerpt-msgr') || 'null'); if (Array.isArray(d)) d.slice(0, 6).forEach((x, i) => Object.assign(MP[i], x)); } catch (e) {}
 const mpSave = () => { try { localStorage.setItem('excerpt-msgr', JSON.stringify(MP)); } catch (e) {} };
 const MPF = { mpn: 'name', mpa: 'align', mpb: 'bg', mpt: 'fg', mshape: 'shape', mavs: 'avs', mini: 'ini', mavb: 'avb', mavf: 'avf', mdec: 'dec', mdecw: 'decw', mdecs: 'decs' };
-function mpFill() { const p = MP[+$('mp').value]; Object.entries(MPF).forEach(([id, k]) => $(id).value = p[k]); $('mps').checked = p.show; $('mns').checked = !p.nmoff; $('mdph').checked = !p.phoff; $('mpd').hidden = !p.av; $('mpe').hidden = !p.av; $('mp2').value = $('mp').value; document.querySelectorAll('#mdsec input[type=color]').forEach(c => { if (c._hx) c._hx.value = c.value; }); }
-function mpGet(e) { const p = MP[+$('mp').value], k = MPF[e.target.id]; if (k) p[k] = e.target.value; else if (e.target.id === 'mns') p.nmoff = !$('mns').checked; else if (e.target.id === 'mdph') p.phoff = !$('mdph').checked; else p.show = $('mps').checked; mpSave(); render(); }
-[...Object.keys(MPF), 'mps', 'mns', 'mdph'].forEach(id => { $(id).addEventListener('input', mpGet); $(id).addEventListener('change', mpGet); });
+function mpFill() { const p = MP[+$('mp').value]; Object.entries(MPF).forEach(([id, k]) => $(id).value = p[k]); $('mps').checked = p.show; $('mns').checked = !p.nmoff; $('mun').value = uncOf(p); $('mdph').checked = !p.phoff; $('mpd').hidden = !p.av; $('mpe').hidden = !p.av; $('mp2').value = $('mp').value; document.querySelectorAll('#mdsec input[type=color]').forEach(c => { if (c._hx) c._hx.value = c.value; }); }
+function mpGet(e) { const p = MP[+$('mp').value], k = MPF[e.target.id]; if (k) p[k] = e.target.value; else if (e.target.id === 'mun') p.unc = $('mun').value; else if (e.target.id === 'mns') p.nmoff = !$('mns').checked; else if (e.target.id === 'mdph') p.phoff = !$('mdph').checked; else p.show = $('mps').checked; mpSave(); render(); }
+[...Object.keys(MPF), 'mps', 'mns', 'mdph', 'mun'].forEach(id => { $(id).addEventListener('input', mpGet); $(id).addEventListener('change', mpGet); });
 $('mp').onchange = () => { mpFill(); render(); };
 $('mp2').onchange = () => { $('mp').value = $('mp2').value; mpFill(); render(); };
 /* 방 설정 · 보낸 사진 */
@@ -1413,7 +1417,7 @@ $('mdecfile').onchange = e => readImg(e.target, 200, 'image/png', data => { cons
 const PRE = { fox: ['#f4effa', '#51495f', '#eae2f4', '#79678f', 30], yw: ['#000000', '#ffffff', '#222222', '#ffffff', 36], yj: ['#dceeff', '#34465a', '#bcd8f0', '#527da5', 26], yl: ['#e8eedc', '#536446', '#d7e2bf', '#62734f', 28], cy: ['#f8e7ee', '#705460', '#eed4df', '#98667c', 30], hy: ['#fff0ad', '#514328', '#ffe69a', '#80621f', 26] };
 document.querySelectorAll('[data-pre]').forEach(btn => btn.onclick = () => {
   const [bg, fg, avb, avf, decs] = PRE[btn.dataset.pre];
-  Object.assign(MP[+$('mp').value], { bg, fg, avb, avf, decs, dec: btn.dataset.pre, shape: 'tail', avs: 'sq', decw: 'all', show: true });
+  Object.assign(MP[+$('mp').value], { bg, fg, avb, avf, decs, dec: btn.dataset.pre, unc: UNC[btn.dataset.pre], shape: 'tail', avs: 'sq', decw: 'all', show: true });
   mpSave(); mpFill(); render();
 });
 document.body.appendChild($('mdlg'));
@@ -1432,7 +1436,7 @@ document.addEventListener('pointerdown', e => { if ($('mdlg').open && !e.target.
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('mdlg').close(); });
 document.addEventListener('scroll', () => { if ($('mdlg').open && Math.abs($('mdlgopen').getBoundingClientRect().top - mdlgY) > 4) $('mdlg').close(); }, true);
 window.addEventListener('resize', () => $('mdlg').close());
-$('mdecoff').onclick = () => { MP.forEach((p, i) => { const [, , bg, fg] = MPD[i], { shape, avs, avb, avf, dec, decw, decs } = MPX; delete p.phoff; Object.assign(p, { bg, fg, shape, avs, avb, avf, dec, decw, decs }); }); mpSave(); mpFill(); render(); };
+$('mdecoff').onclick = () => { MP.forEach((p, i) => { const [, , bg, fg] = MPD[i], { shape, avs, avb, avf, dec, decw, decs } = MPX; delete p.phoff; delete p.unc; Object.assign(p, { bg, fg, shape, avs, avb, avf, dec, decw, decs }); }); mpSave(); mpFill(); render(); };
 /* 프로필 사진 편집: 끌어서 위치, 슬라이더로 확대 */
 const AVD = document.createElement('dialog'); AVD.id = 'avdlg'; AVD.setAttribute('aria-label', '프로필 사진 편집');
 AVD.innerHTML = '<canvas width="512" height="512"></canvas><input type="range" min="1" max="4" step="0.01" aria-label="확대"><p>끌어서 위치 조절</p><div><button type="button" class="g">취소</button><button type="button">적용</button></div>';
@@ -1487,9 +1491,8 @@ const msgGroup = (pi, items) => {
     const inner = (it.re !== null ? `<div class="qt">${inl(it.re)}</div>` : '') + (img ? `<img src="${img}" alt="">` : inl(t)) + (it.tr !== null ? `<div class="tr">${inl(it.tr)}</div>` : '');
     const dec = art && !(img && p.phoff) && (p.decw === 'all' || i === items.length - 1) ? `<span class="dec" style="width:${+p.decs}px">${art}</span>` : '';
     const dec0 = !!dec;
-    return `<div class="bw${i ? '' : ' first'}"><div class="bb${p.shape === 'tail' ? ' tail' : ''}${img ? ' ph' : ''}${dec0 && p.dec === 'yw' ? ' inpad' : ''}" style="background:${p.bg};color:${p.fg}">${inner}</div>${dec}</div>`
-      + (it.rc !== null ? `<div class="rc">${inl(it.rc)}</div>` : '')
-      + (time ? `<div class="tm">${unread ? `<b>${unread}</b>` : ''}<i>${esc(time)}</i></div>` : '');
+    return `<div class="bw${i ? '' : ' first'}"><div class="bbw"><div class="bb${p.shape === 'tail' ? ' tail' : ''}${img ? ' ph' : ''}${dec0 && p.dec === 'yw' ? ' inpad' : ''}" style="background:${p.bg};color:${p.fg}">${inner}</div>${dec}</div>${time ? `<div class="tm"${dec0 ? ` style="margin-${r ? 'right' : 'left'}:${Math.max(6, p.decs - 8)}px"` : ''}>${unread ? `<b style="color:${uncOf(p)}">${unread}</b>` : ''}<i>${esc(time)}</i></div>` : ''}</div>`
+      + (it.rc !== null ? `<div class="rc">${inl(it.rc)}</div>` : '');
   }).join('');
   return `<div class="cm${r ? ' r' : ''}">${av}<div class="bx${art ? ' hasdec' : ''}"${art ? ` style="padding-${r ? 'left' : 'right'}:${Math.max(0, p.decs - 8)}px"` : ''}>${p.nmoff ? '' : `<span class="nm">${esc(p.name)}</span>`}${body}</div></div>`;
 };
