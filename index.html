@@ -13,6 +13,8 @@
 /* 메신저(채팅) 말풍선 */
 .cm{display:flex;align-items:flex-start;gap:10px;margin:0 0 max(8px,calc(var(--gap) * .6));break-inside:avoid;font-size:var(--size);letter-spacing:var(--ls);font-weight:var(--fw)}
 .cm.r{flex-direction:row-reverse}
+/* 상대↔나 화자가 바뀔 때 추가 간격 (8px) */
+.cm:not(.r)+.cm.r,.cm.r+.cm:not(.r){margin-top:8px}
 .cm .av{flex:none;width:max(34px,1.6em);height:max(34px,1.6em);border-radius:50%;object-fit:cover;background:#d9d9de;display:flex;align-items:center;justify-content:center;font-size:.8em;color:#fff;font-weight:600}
 .cm .bx{min-width:0;max-width:65%;display:flex;flex-direction:column;align-items:flex-start}
 .cm.r .bx{align-items:flex-end}
