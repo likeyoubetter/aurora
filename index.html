@@ -172,6 +172,7 @@ h2{font-size:12px;font-weight:500;color:var(--mut);margin:22px 0 10px;padding-to
 #ed .hb{border-radius:2px}
 #ed .u{border-left:2px solid;padding:.2em 0 .2em 10px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 #ed.ind{text-indent:1em}
+#ed.ind .ln.hn{text-indent:0}
 #ed .ln{display:block}
 #ed .ln.nb{text-indent:0;padding-left:10px}
 #ed .ln.nb1{border-left:2px solid var(--ua)}
@@ -214,7 +215,7 @@ button:hover,.btn:hover{opacity:.85}
 #stage{width:100%;max-width:540px;flex:none;overflow:hidden;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 32px rgba(0,0,0,.08)}
 #scaler{transform-origin:0 0}
 .card{width:var(--cw);background:var(--bgf);color:var(--fg);padding:var(--pady) var(--padx);display:flex;flex-direction:column;justify-content:var(--va);overflow:hidden;position:relative;isolation:isolate;font-family:var(--ff)}
-.card.ind .t:not(.cr):not(.dl){text-indent:1em}
+.card.ind .t:not(.cr):not(.dl):not(.tt):not(.st):not(.h):not(.h2):not(.h3){text-indent:1em}
 .t{margin:0 0 var(--gap);font-size:var(--size);letter-spacing:var(--ls);line-height:var(--lh);text-align:var(--al);white-space:pre-wrap;word-break:var(--wb);font-weight:var(--fw);overflow-wrap:break-word;transform:scaleX(var(--sx));transform-origin:0 0;width:calc(100% / var(--sx))}
 .t.h{font-size:calc(var(--size) * 1.45);font-weight:700;line-height:1.35}
 .t.h2{font-size:calc(var(--size) * 1.2);font-weight:700;line-height:1.4}
@@ -1341,6 +1342,7 @@ function edGo(d) {
 }
 function edUpd() {
   ed.classList.toggle('ind', $('ind').checked);
+  setTimeout(() => ed.querySelectorAll('.ln').forEach(n => n.classList.toggle('hn', /^\s*#{1,3} /.test(n.textContent))));
   ['hl', 'hl2', 'hl3', 'tc1', 'tc2', 'tc3', 'ua', 'ub', 'uc'].forEach(k => ed.style.setProperty('--' + k, $(k).value));
   if (ed.__ser !== src.value) edBuild(document.activeElement === ed);
   edSnap();
